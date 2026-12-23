@@ -1,0 +1,20 @@
+instalacion,ubicacion,fuerza_generadora,motores,material_electrico,potencial_volts,energia_disponible_caballos,distancia_metros,pag_impresa,pag_pdf
+Cía. Explotadora de las fuerzas hidroeléctricas de San Ildefonso,Monte Alto á México,Hidráulica,7 turbinas Pelton y Picard,Westinghouse,22000,4395,42000,132,138
+Cía. Eléctrica é Irrigadora en el Estado de Hidalgo,Juandó á Pachuca,Hidráulica,6 turbinas Pelton,Westinghouse,20000,3000,49000,132,138
+Fábrica de San Rafael,"Chalco, México",Hidráulica,Girard,,3400,1500,4000,132,138
+Fábrica de San Ildefonso,"Tlalnepantla, Méx.",Hidráulica,2 Pelton,Westinghouse,3300,1100,4000,132,138
+Cía. Mexicana de Electricidad,Ciudad de México,Vapor,1 G. Kuhn,Siemens-Halske,1500,923,8000,132,138
+Cía. de Trasmisión Eléctrica de potencia en el Estado de Hidalgo,Regla á Pachuca,Hidráulica,5 turbinas Pelton,Thompson-Houston,10000,800,26000,132,138
+"Cía. de la Fábrica ""Río Blanco""",Río Blanco,Hidráulica,,Westinghouse,10000,800,13000,132,138
+"Fábrica ""La Hormiga""","San Angel, D. F.",Hidráulica,Turbinas Pelton,,6000,700,10000,132,138
+"Cía. Minera ""El Boleo""",Santa Rosalía,Vapor,2 Sulzer Winterthur,Oerlikon,5000,1500,,132,138
+Cía. de minas de Cobre de Mazapil,Concepción del Oro,Vapor,Ames Grun Warks,Stanley,4000,500,5000,133,139
+"Negociación Minera ""Santa Ana""","Catorce, S. L. P.",Vapor,Americano,Thomson-Edison,500,500,corta,133,139
+Cía. Minera de Monterrey,Nuevo León,Hidráulica,Turbinas Picard y Pictet,,3300,350,4000,133,139
+Gran Fundición,Aguascalientes,Vapor,,Thomson-Edison,,300,corta,133,139
+Cía. de Electricidad de la Hacienda de La Huerta,Huerta á Toluca,Hidráulica,1 Turbina Girard,Siemens-Halske,5000,250,15000,133,139
+Fábrica de Santa Teresa,"San Angel, D. F.",Hidráulica,Girard,Westinghouse,,200,5000,133,139
+"Fábrica ""La Abeja""","San Angel, D. F.",Hidráulica,Turbinas Picard y Pictet,,,200,1000,133,139
+Fábrica de Miraflores,"Chalco, México",Hidráulica,Turbinas Pelton,,,100,2000,133,139
+"Cía. Fábrica ""La Buena Fe""",Monclova,Hidráulica,,Siemens-Halske,,50,,133,139
+Hacienda de Atzingo,Morelos,Hidráulica,Turbinas Eddy,,,,2000,133,139

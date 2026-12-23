@@ -1,0 +1,317 @@
+---
+title: "Using the porfiriato package (English)"
+lang: en
+output:
+  rmarkdown::html_vignette:
+    toc: true
+    css: porfiriato.css
+vignette: >
+  %\VignetteIndexEntry{Using the porfiriato package (English)}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", dpi = 96, fig.retina = 1)
+has_sf <- requireNamespace("sf", quietly = TRUE)
+version <- as.character(utils::packageVersion("porfiriato"))
+```
+
+<nav class="barra">
+<a class="marca" href="#">porfiriato</a><span class="version">`r version`</span>
+<span class="enlaces"><a class="activo" href="#">User guide</a></span>
+<a class="idioma" href="porfiriato.html" hreflang="es">Español</a>
+</nav>
+
+<header class="cabecera">
+<div>
+<h1>Using the porfiriato package</h1>
+<p class="fuente">Tables, functions and maps from the 1900 General Census of the Mexican Republic</p>
+</div>
+<img class="logo" src="logo.png" alt="porfiriato logo: hexagon reading «Atlas del Porfiriato, Censo de 1900»" />
+</header>
+
+This guide explains how the data are organised and how to use the
+package's functions. For maps and thematic readings of the census, see
+the **Atlas del Porfiriato**.
+
+The package keeps the census's own vocabulary: table names, column
+names and category codes are in Spanish. This guide translates them
+where they first appear.
+
+```{r}
+library(porfiriato)
+```
+
+## Contents
+
+| Object | Type | Contents |
+|:--|:--|:--|
+| `municipios` | table | One row per census unit: names, coordinates, altitude and population by sex |
+| `edades`, `estado_civil`, … `habitaciones` | tables | The twelve census topics, in long format |
+| `diccionario` | table | Category codes for each topic, with the printed label |
+| `temas()` | function | Names of the twelve topic tables |
+| `censo_largo()` | function | One topic in long format, with or without the `municipios` columns |
+| `censo_ancho()` | function | One topic with one column per category |
+| `porfiriato.gpkg` | file | Six map layers (see `?cartografia`) |
+
+```{r}
+temas()
+```
+
+The twelve topics are age (`edades`), marital status (`estado_civil`),
+literacy (`instruccion`), language (`idioma`), religion (`cultos`),
+place of birth (`lugar_nacimiento`), nationality (`nacionalidad`),
+residence (`residencia`), physical disabilities (`defectos_fisicos`),
+occupation (`ocupacion`), teachers and pupils (`profesores`) and
+buildings (`habitaciones`).
+
+## The unit and its key
+
+Each row of `municipios` is a unit as it appears in the printed census:
+a municipality (*municipalidad*), a municipal agency (*agencia
+municipal*) or, in the Federal District, Mexico City. The `id` column
+links every table and has the form `volume:table:row`.
+
+```{r}
+str(municipios)
+```
+
+- `entidad`: the state or territory.
+- `tomo`: the INEGI PDF that supplied the population figures.
+- `distrito` and `municipio`: names for grouping. Depending on the volume they are in capitals or carry accents; each district has a single spelling within its state.
+- `etiqueta_impresa`: the name as read from the printed page.
+- `poblacion_h`, `poblacion_m` and `poblacion_t`: men, women and total population present, from the age table.
+- `fuente_coordenadas` and `fuente_altitud`: the source of each coordinate pair and each altitude.
+
+::: {.nota}
+Altitude is that of the modern INEGI locality matched to the
+municipal seat. It approximates the altitude of the settlement in 1900.
+:::
+
+## The topic tables
+
+All twelve topics share the same five columns.
+
+```{r}
+head(instruccion)
+```
+
+| Column | Contents |
+|:--|:--|
+| `id` | Key of the unit in `municipios` |
+| `categoria` | Category code (see `diccionario`) |
+| `sexo` | `hombres` (men), `mujeres` (women) or `total` |
+| `valor` | Printed count |
+| `confianza` | Quality of the link between the table and the unit: `alta` (high), `media` (medium) or `baja` (low) |
+
+Each row is one combination of unit, category and sex. Some tables
+print only the total and have no rows for `hombres` or `mujeres`.
+
+`alta` means that a total in the table matches the unit's population.
+`media` means the link was made by name and position in the table,
+without a total to confirm it.
+
+```{r}
+table(instruccion$confianza)
+```
+
+## Finding categories
+
+`diccionario` translates codes into the labels of the printed tables.
+
+```{r}
+subset(diccionario, tema == "instruccion", select = c(categoria, etiqueta, es_total))
+```
+
+In the literacy topic, `lee_escribe` counts people who can read and
+write, `solo_lee` those who can only read, and `no_lee_12` and
+`no_lee_menores` those who cannot read (aged 12 and over, and younger
+children). `se_ignora` means "unknown".
+
+```{r}
+subset(diccionario, tema == "ocupacion" & grepl("zapat", etiqueta, ignore.case = TRUE),
+       select = c(categoria, etiqueta))
+```
+
+::: {.cuidado}
+The `es_total` column flags categories that are sums of other
+categories. If you add up every category of a topic, drop the rows with
+`es_total == "si"`; otherwise the same people will be counted twice.
+:::
+
+In the age topic, the prefix gives the unit of time: `d` for days,
+`m` for months and `a` for years. So `d1_10` means "1 to 10 days" and
+`a6_10` means "6 to 10 years".
+
+## Long format: `censo_largo()`
+
+`censo_largo()` returns the topic with the `municipios` columns added.
+With `geografia = FALSE` it returns only the five topic columns.
+
+```{r}
+shoemakers <- subset(
+  censo_largo("ocupacion"),
+  categoria == "zapateros" & sexo == "total",
+  select = c(id, entidad, municipio, valor, confianza)
+)
+head(shoemakers[order(-shoemakers$valor), ])
+```
+
+## Wide format: `censo_ancho()`
+
+`censo_ancho()` keeps one sex and puts each category in its own column.
+Units without a value for a category get `NA`.
+
+| Argument | Values | Effect |
+|:--|:--|:--|
+| `tema` | one of `temas()` | Source table |
+| `sexo` | `"total"`, `"hombres"`, `"mujeres"` | Sex to keep |
+| `geografia` | `TRUE` / `FALSE` | Adds the `municipios` columns |
+| `solo_confianza_alta` | `TRUE` / `FALSE` | Drops medium- and low-confidence links |
+
+```{r}
+lit <- censo_ancho("instruccion", sexo = "total", solo_confianza_alta = TRUE)
+lit$literacy_rate <- 100 * lit$lee_escribe / lit$poblacion_t
+head(lit[, c("entidad", "municipio", "lee_escribe", "poblacion_t", "literacy_rate")])
+```
+
+The denominator of this rate is the total population, children included.
+
+## Joining topics
+
+To join two topics, first keep a single row per unit in each (one
+category and one sex), then merge them on `id`.
+
+```{r}
+catholics <- subset(cultos, categoria == "catolicos" & sexo == "total",
+                    select = c(id, valor))
+names(catholics)[2] <- "catholics"
+spanish <- subset(idioma, categoria == "castellano" & sexo == "total",
+                  select = c(id, valor))
+names(spanish)[2] <- "spanish_speakers"
+both <- merge(catholics, spanish, by = "id")
+both <- merge(municipios[, c("id", "entidad", "municipio", "poblacion_t")], both, by = "id")
+head(both)
+```
+
+`merge()` keeps only the units present in both topics. To keep every
+unit in `municipios`, use `all.x = TRUE`.
+
+## Aggregating by district or state
+
+Units can be aggregated with `aggregate()` or any other grouping tool.
+
+```{r}
+reads <- subset(censo_largo("instruccion"),
+                categoria == "lee_escribe" & sexo == "total" & !is.na(valor))
+by_district <- aggregate(cbind(valor, poblacion_t) ~ entidad + distrito,
+                         data = reads, FUN = sum)
+by_district$rate <- round(100 * by_district$valor / by_district$poblacion_t, 1)
+head(by_district[by_district$entidad == "Jalisco", ])
+```
+
+::: {.cuidado}
+Remove `NA` values before adding up. A unit with no value is not the
+same as a unit with zero.
+:::
+
+## Coverage
+
+Not every unit has every topic. This table counts, for each topic, how
+many units in `municipios` have at least one row.
+
+```{r}
+coverage <- vapply(temas(), function(t) {
+  length(unique(censo_largo(t, geografia = FALSE)$id))
+}, integer(1))
+data.frame(topic = names(coverage), units = coverage,
+           of = nrow(municipios), row.names = NULL)
+```
+
+::: {.nota}
+Two gaps affect every topic. For **Oaxaca**, the package includes only
+the nine districts in volume III, about 17 % of the state's population.
+**Tlaxcala** is not included.
+:::
+
+```{r}
+sum(municipios$entidad == "Oaxaca")
+"Tlaxcala" %in% municipios$entidad
+```
+
+## Maps
+
+The GeoPackage file opens in QGIS or can be read with **sf**. All six
+layers use WGS 84 (EPSG:4326).
+
+```{r, eval = has_sf}
+file <- system.file("gis", "porfiriato.gpkg", package = "porfiriato")
+sf::st_layers(file)
+```
+
+The `censo_1900` layer holds the points of `municipios` and uses the
+same `id` key, so it can be joined to any topic.
+
+```{r map, eval = has_sf, fig.width = 6.4, fig.height = 4.2, fig.alt = "Census units as points over the state outlines; point size is proportional to the number of people who could read and write."}
+points <- sf::st_read(file, layer = "censo_1900", quiet = TRUE)
+states <- sf::st_read(file, layer = "estados_1885", quiet = TRUE)
+points <- merge(points, reads[, c("id", "valor")], by = "id")
+
+par(mar = c(0, 0, 0, 0))
+plot(sf::st_geometry(states), col = "#f9f3e3", border = "#c9bfae")
+plot(sf::st_geometry(points), add = TRUE, pch = 16,
+     cex = sqrt(points$valor / max(points$valor)) * 2.4,
+     col = grDevices::adjustcolor("#a34831", alpha.f = 0.55))
+```
+
+The `distritos`, `educacion_gis` and `localidades_gis` layers come from
+other working files and do not link directly through `id`. The origin
+of each layer is described in `?cartografia`.
+
+::: {.cuidado}
+The `desierto_lacandones` layer is the area added to Chiapas and to the
+district of Chilón. It is already included in both geometries, so do
+not add it again.
+:::
+
+## Errata, sources and citation
+
+The figures reproduce the printed census, errors included. The errata
+found during transcription are documented in one file of the package,
+and the data sources in another.
+
+```{r, eval = FALSE}
+file.show(system.file("ERRATAS.md", package = "porfiriato"))
+file.show(system.file("SOURCES.md", package = "porfiriato"))
+citation("porfiriato")
+```
+
+<footer class="pie">
+<p>porfiriato `r version` · Dante Gerardo Sánchez · CC BY 4.0</p>
+<p><a href="porfiriato.html" hreflang="es">Leer esta guía en español</a></p>
+</footer>
+
+<script>
+// Anclas junto a los títulos y resaltado del índice al desplazarse
+document.querySelectorAll(".section.level2, .section.level3, section.level2, section.level3").forEach(function (s) {
+  var h = s.querySelector("h2, h3");
+  if (!h || !s.id) return;
+  var a = document.createElement("a");
+  a.href = "#" + s.id; a.className = "ancla"; a.textContent = "#"; a.setAttribute("aria-hidden", "true");
+  h.appendChild(a);
+});
+(function () {
+  var enlaces = Array.prototype.slice.call(document.querySelectorAll("#TOC a"));
+  var secciones = enlaces.map(function (a) {
+    return document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+  });
+  function marcar() {
+    var i = 0;
+    secciones.forEach(function (s, j) { if (s && s.getBoundingClientRect().top < 120) i = j; });
+    enlaces.forEach(function (a, j) { a.classList.toggle("activo", j === i); });
+  }
+  window.addEventListener("scroll", marcar, { passive: true });
+  marcar();
+})();
+</script>

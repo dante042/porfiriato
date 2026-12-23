@@ -1,0 +1,231 @@
+---
+title: "México contado en 1900"
+subtitle: "Una guía para trabajar con el censo histórico en R"
+lang: es
+output:
+  rmarkdown::html_vignette:
+    toc: true
+    fig_width: 8
+    fig_height: 3
+vignette: >
+  %\VignetteIndexEntry{México contado en 1900}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+<style>
+:root { --paper: #f9f3e5; --ink: #2b251c; --red: #833b2c; --rule: #bfa67d; }
+body { margin: 2rem auto; max-width: 800px; padding: 0 clamp(1rem, 5vw, 3rem);
+  background: var(--paper); color: var(--ink); font: 18px/1.58 Georgia, serif; }
+#header { text-align: center; border-block: 4px double var(--rule);
+  padding: 2rem 0 1.7rem; margin-bottom: 2rem; }
+h1.title { font-size: clamp(2.65rem, 7vw, 4.4rem); margin: 0; line-height: 1;
+  color: var(--red); font-weight: normal; }
+#header .subtitle { margin: .9rem 0 0; font-style: italic; font-weight: normal; }
+h2 { margin-top: 2.2rem; color: var(--red); font-size: 1.54rem; }
+h2::after { content: ""; display: block; border-bottom: 1px solid var(--rule);
+  margin-top: .3rem; }
+table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; }
+th, td { padding: .35rem .6rem; border-bottom: 1px solid var(--rule); }
+th { color: var(--red); }
+blockquote { margin: 1rem 0; border-left: 3px solid var(--red); padding: .5rem 1rem;
+  background: #f0e6d2; }
+code, pre, pre:not([class]) { background: #eee4cf; color: var(--ink); }
+pre { padding: .75rem; overflow-x: auto; }
+a { color: var(--red); }
+img { max-width: 100%; height: auto; }
+#TOC { padding: .4rem 1rem; border-block: 1px solid var(--rule); }
+details { margin: .4rem 0; padding: .4rem .6rem; border-bottom: 1px solid var(--rule); }
+summary { cursor: pointer; color: var(--red); }
+</style>
+
+<img src="logo.png" alt="Logotipo de porfiriato" style="float:right;width:130px;margin:-1rem 0 1rem 1.2rem;border:0;padding:0;background:transparent;box-shadow:none;" />
+
+
+```{r setup, include=FALSE}
+library(porfiriato)
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.align = "center")
+entero <- function(x) format(x, big.mark = ",", trim = TRUE, scientific = FALSE)
+con_coord <- with(municipios, !is.na(latitud) & !is.na(longitud))
+oaxaca <- subset(municipios, entidad == "Oaxaca")
+```
+
+El censo levantado el 28 de octubre de 1900 registró población por edad, instrucción, idioma y ocupación, entre otros temas. El paquete `porfiriato` reúne las transcripciones que ya se pudieron enlazar al maestro geográfico. Esta guía muestra cómo pasar de los cuadros impresos a una comparación entre las unidades censales de una entidad.
+
+## Qué contiene la edición
+
+| Contenido | Cobertura de esta versión |
+|:--|--:|
+| Unidades censales con población | `r entero(nrow(municipios))` |
+| Entidades representadas | `r length(unique(municipios$entidad))` |
+| Unidades con coordenadas | `r entero(sum(con_coord))` |
+| Unidades con altitud | `r entero(sum(!is.na(municipios$altitud)))` |
+| Temas transcritos | `r length(temas())` |
+
+Cada fila de `municipios` representa una unidad del impreso, que puede ser una municipalidad o una agencia. La clave `id` une la geografía y la población con los cuadros temáticos. En formato largo, cada fila identifica una categoría y un sexo. En formato ancho, cada categoría ocupa su propia columna.
+
+## Atlas del proyecto
+
+El paquete incluye un GeoPackage que se puede abrir directamente en QGIS. La capa censal contiene los puntos del maestro con su identificador `id`. El mapa los sitúa sobre la geometría estatal de la capa de trabajo «Estados 1885 con información». Los contornos son una referencia cartográfica del proyecto y pueden llevar nombres modernos.
+
+```{r archivo-gis}
+archivo <- system.file("gis", "porfiriato.gpkg", package = "porfiriato")
+```
+
+```{r mapa, echo=FALSE, fig.height=5, fig.alt="Mapa de las unidades censales con coordenadas sobre los contornos estatales del proyecto. El tamaño del punto representa la población."}
+if (requireNamespace("sf", quietly = TRUE)) {
+  estados <- sf::st_read(archivo, "estados_1885", quiet = TRUE)
+  puntos <- sf::st_read(archivo, "censo_1900", quiet = TRUE)
+  xy <- sf::st_coordinates(puntos)
+  orden <- order(puntos$poblacion_t, decreasing = TRUE)
+  par(mar = c(2.4, 1, .7, 1), bg = "#f9f3e5", family = "serif")
+  plot(sf::st_geometry(estados), col = "#e9dcc1", border = "#aa9273", lwd = .6)
+  puntos_por_habitantes <- function(x) .25 + 2.2 * sqrt(x / max(puntos$poblacion_t))
+  points(xy[orden, , drop = FALSE], pch = 19, cex = puntos_por_habitantes(puntos$poblacion_t[orden]),
+         col = grDevices::adjustcolor("#833b2c", alpha.f = .66))
+  marcas <- c(1000, 10000, 100000)
+  legend("bottomleft", title = "Habitantes", legend = entero(marcas),
+         pch = 19, pt.cex = puntos_por_habitantes(marcas), col = "#833b2c",
+         bty = "n", cex = .85)
+}
+```
+
+| Capa | Contenido |
+|:--|:--|
+| `censo_1900` | Puntos censales con población, altitud y fuente de coordenadas |
+| `estados_1885` | Contornos de referencia y nombres del archivo de trabajo |
+| `educacion_gis` | Geometrías lineales y atributos de «Info porfiriato» |
+| `localidades_gis` | Puntos del GIS de tesis con referencias a partidos e intendencias |
+
+Las capas de educación y localidades conservan su propia cobertura. El enlace comprobado con los cuadros censales se hace a través de `censo_1900$id`.
+
+## Población y edades
+
+La distribución muestra seis intervalos de edad con coberturas comparables. Para cada barra se usa el mismo conjunto de unidades con los seis valores. Los intervalos de infancia duran días o meses y los de edades posteriores duran varios años, así que la proporción representa el total registrado en el intervalo.
+
+```{r grafica-edades, echo=FALSE, fig.height=3.3, fig.alt="Porcentaje de habitantes en seis grupos seleccionados de edad"}
+grupos <- c("d1_10", "d11_20", "m2_6", "a6_10", "a11_15", "a16_20")
+edad <- censo_ancho("edades", solo_confianza_alta = TRUE)
+edad <- edad[complete.cases(edad[, grupos]), ]
+porc <- 100 * colSums(edad[, grupos]) / sum(edad$poblacion_t)
+etiquetas <- c("1–10 días", "11–20 días", "2–6 meses",
+               "6–10 años", "11–15 años", "16–20 años")
+par(mar = c(3.2, 8.2, .6, 3), bg = "#f9f3e5", family = "serif")
+pos <- barplot(rev(porc), horiz = TRUE, col = "#695b36", border = NA,
+               names.arg = rev(etiquetas), las = 1, axes = FALSE)
+text(rev(porc), pos, sprintf("%.2f %%", rev(porc)), pos = 4, xpd = NA, cex = .9)
+```
+
+## Del impreso a una pregunta
+
+¿Qué proporción de la población registrada sabía leer y escribir en las unidades censales de Jalisco? Seleccionamos el cuadro de instrucción, conservamos los enlaces de confianza alta y usamos como denominador la población total de cada unidad. La pregunta se refiere a **todos sus habitantes**, incluidos los menores.
+
+```{r instruccion}
+library(porfiriato)
+instruccion_jalisco <- subset(
+  censo_ancho("instruccion", sexo = "total", solo_confianza_alta = TRUE),
+  entidad == "Jalisco" & poblacion_t > 0 & !is.na(lee_escribe)
+)
+instruccion_jalisco$porcentaje <-
+  100 * instruccion_jalisco$lee_escribe / instruccion_jalisco$poblacion_t
+```
+
+La gráfica muestra las seis unidades con mayor población entre las que tienen el dato. Elegirlas por población permite ver cuánto varía el indicador entre unidades grandes.
+
+```{r grafica, echo=FALSE, fig.alt="Barras horizontales del porcentaje que sabía leer y escribir en las seis unidades de Jalisco con mayor población y dato disponible"}
+grandes <- head(instruccion_jalisco[order(-instruccion_jalisco$poblacion_t), ], 6)
+grandes <- grandes[rev(seq_len(nrow(grandes))), ]
+par(mar = c(3.2, 12, .6, 3.1), bg = "#f9f3e5", fg = "#2b251c",
+    col.axis = "#2b251c", family = "serif")
+eje <- pretty(c(0, max(grandes$porcentaje)), n = 4)
+pos <- barplot(grandes$porcentaje, horiz = TRUE, col = "#833b2c",
+               border = NA, axes = FALSE, xlim = range(eje))
+axis(2, at = pos, labels = grandes$municipio, las = 1, tick = FALSE, cex.axis = .85)
+axis(1, at = eje, labels = paste0(eje, "%"), col = "#bfa67d", cex.axis = .85)
+text(grandes$porcentaje, pos, labels = sprintf("%.1f %%", grandes$porcentaje),
+     pos = 4, xpd = NA, cex = .85, col = "#2b251c")
+```
+
+## Un recorrido por los doce cuadros
+
+La tabla resume una variable por tema. Muestra cuántas unidades aportan un valor, el porcentaje de población que reúnen dentro del paquete, y la mediana y el intervalo entre el primer y tercer cuartil de las tasas locales. Las tasas son recuentos por **100 habitantes**. Para ocupación, escuelas y habitaciones se usa la población total como denominador común. La tasa de habitaciones cuenta construcciones, así que sus valores se interpretan como construcciones por cada cien personas. Se incluyen sólo enlaces de confianza alta con valor observado.
+
+```{r modulos, echo=FALSE}
+seleccion <- c(edades = "a6_10", estado_civil = "casados",
+  instruccion = "lee_escribe", idioma = "castellano", cultos = "catolicos",
+  lugar_nacimiento = "oaxaca", nacionalidad = "mexicana",
+  residencia = "de_1_ano_o_mas", defectos_fisicos = "ceguera",
+  ocupacion = "peones_campo", profesores = "profesores", habitaciones = "casas_1_piso")
+rotulos <- c("De 6 a 10 años", "Casados", "Leen y escriben", "Castellano",
+  "Católicos", "Nacidos en Oaxaca", "Nacionalidad mexicana",
+  "Residentes desde hace un año o más", "Ceguera", "Peones de campo",
+  "Profesores", "Casas de un piso")
+resumir_tema <- function(tema) {
+  datos <- censo_largo(tema, geografia = FALSE)
+  datos$poblacion <- municipios$poblacion_t[match(datos$id, municipios$id)]
+  datos <- subset(datos, sexo == "total" & confianza == "alta" &
+                    !is.na(valor) & poblacion > 0)
+  categorias <- split(datos, datos$categoria)
+  catalogo <- diccionario[diccionario$tema == tema, ]
+  filas <- lapply(catalogo$categoria, function(categoria) {
+    x <- categorias[[categoria]]
+    tasa <- 100 * x$valor / x$poblacion
+    q <- quantile(tasa, c(.25, .5, .75), names = FALSE)
+    data.frame(categoria = categoria, unidades = entero(length(tasa)),
+               cobertura = sprintf("%.1f %%", 100 * sum(x$poblacion) / sum(municipios$poblacion_t)),
+               mediana = if (length(tasa)) sprintf("%.2f", q[2]) else "—",
+               intervalo = if (length(tasa)) sprintf("%.2f–%.2f", q[1], q[3]) else "—")
+  })
+  do.call(rbind, filas)
+}
+resumenes <- setNames(lapply(temas(), resumir_tema), temas())
+resumen <- do.call(rbind, Map(function(tema, categoria, rotulo) {
+  x <- resumenes[[tema]]
+  cbind(tema = gsub("_", " ", tema), etiqueta = rotulo,
+        x[x$categoria == categoria, -1, drop = FALSE])
+}, names(seleccion), unname(seleccion), rotulos))
+knitr::kable(resumen, col.names = c("Cuadro", "Variable", "Unidades",
+  "Población cubierta", "Mediana", "Cuartiles 1–3"), row.names = FALSE)
+```
+
+<p>Abre un cuadro para ver todas sus categorías. Una fila con cero unidades indica que no hay un total observado con enlace de confianza alta para ese indicador.</p>
+
+```{r catalogo-descriptivo, echo=FALSE, results="asis"}
+for (tema in temas()) {
+  cat("<details><summary>", gsub("_", " ", tema), "</summary>\n", sep = "")
+  tabla <- knitr::kable(resumenes[[tema]], format = "html", escape = TRUE,
+    col.names = c("Clave", "Unidades", "Población cubierta", "Mediana", "Cuartiles 1–3"))
+  cat(tabla, "\n</details>\n\n")
+}
+```
+
+## Hasta dónde llega el censo disponible
+
+> **Oaxaca** aporta `r entero(nrow(oaxaca))` unidades de nueve distritos del tomo III, con `r entero(sum(oaxaca$poblacion_t))` habitantes registrados, alrededor del 17 % de la población estatal. Quedan por incorporar los tomos I y II. **Tlaxcala** sigue pendiente de incorporación.
+
+La cobertura también cambia por tema. Por ejemplo, si una unidad tiene población y coordenadas, su cuadro de habitaciones todavía puede faltar. Podemos medir esa diferencia sobre las unidades de esta edición.
+
+```{r cobertura}
+cobertura <- function(tema) {
+  n <- length(unique(censo_largo(tema, geografia = FALSE)$id))
+  data.frame(tema = tema, unidades = n)
+}
+```
+
+```{r tabla-cobertura, echo=FALSE}
+cuadros <- do.call(rbind, lapply(c("edades", "instruccion", "profesores",
+                                  "habitaciones"), cobertura))
+cuadros$unidades <- entero(cuadros$unidades)
+knitr::kable(cuadros, col.names = c("Cuadro", "Unidades con algún dato"))
+```
+
+## Al volver al original
+
+- **Edades.** Las claves `d1_10`, `d11_20` y `d21_30` corresponden a rangos en **días**. Los prefijos `m` y `a` se usan para meses y años.
+- **Celdas ausentes.** Un vacío puede venir de una categoría que el cuadro local no imprimió o de una cifra que quedó sin recuperar. Al sumar, conviene conservar la distinción entre cero y dato ausente.
+- **Ubicación.** La columna `fuente_coordenadas` identifica la procedencia de cada par de coordenadas. La altitud proviene de una localidad moderna del catálogo de INEGI.
+- **Erratas.** El paquete conserva las cifras impresas y documenta erratas en el archivo que abre la llamada siguiente.
+
+```{r erratas, eval=FALSE}
+file.show(system.file("ERRATAS.md", package = "porfiriato"))
+```

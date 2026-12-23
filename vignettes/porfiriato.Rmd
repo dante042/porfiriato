@@ -1,0 +1,306 @@
+---
+title: "Uso del paquete porfiriato (español)"
+lang: es
+output:
+  rmarkdown::html_vignette:
+    toc: true
+    css: porfiriato.css
+vignette: >
+  %\VignetteIndexEntry{Uso del paquete porfiriato (español)}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", dpi = 96, fig.retina = 1)
+tiene_sf <- requireNamespace("sf", quietly = TRUE)
+version <- as.character(utils::packageVersion("porfiriato"))
+```
+
+<nav class="barra">
+<a class="marca" href="#">porfiriato</a><span class="version">`r version`</span>
+<span class="enlaces"><a class="activo" href="#">Guía de uso</a></span>
+<a class="idioma" href="porfiriato-en.html" hreflang="en">English</a>
+</nav>
+
+<header class="cabecera">
+<div>
+<h1>Uso del paquete porfiriato</h1>
+<p class="fuente">Tablas, funciones y cartografía del Censo General de la República Mexicana de 1900</p>
+</div>
+<img class="logo" src="logo.png" alt="Logotipo de porfiriato: hexágono «Atlas del Porfiriato, Censo de 1900»" />
+</header>
+
+Esta guía explica cómo están organizados los datos y cómo se usan las
+funciones del paquete. Para ver mapas y lecturas temáticas del censo,
+consulte el **Atlas del Porfiriato**.
+
+```{r}
+library(porfiriato)
+```
+
+## Contenido
+
+| Objeto | Tipo | Contenido |
+|:--|:--|:--|
+| `municipios` | tabla | Una fila por unidad censal: nombres, coordenadas, altitud y población por sexo |
+| `edades`, `estado_civil`, … `habitaciones` | tablas | Los doce temas del censo en formato largo |
+| `diccionario` | tabla | Códigos de categoría de cada tema, con su etiqueta impresa |
+| `temas()` | función | Nombres de las doce tablas temáticas |
+| `censo_largo()` | función | Un tema en formato largo, con o sin las columnas de `municipios` |
+| `censo_ancho()` | función | Un tema con una columna por categoría |
+| `porfiriato.gpkg` | archivo | Seis capas cartográficas (ver `?cartografia`) |
+
+```{r}
+temas()
+```
+
+## La unidad y su clave
+
+Cada fila de `municipios` es una unidad tal como aparece en el impreso:
+una municipalidad, una agencia municipal o, en el Distrito Federal, la
+Ciudad de México. La columna `id` une todas las tablas y tiene la forma
+`tomo:tabla:fila`.
+
+```{r}
+str(municipios)
+```
+
+- `tomo`: el PDF de INEGI del que procede la población.
+- `distrito` y `municipio`: nombres para agrupar. Según el tomo, vienen en mayúsculas o con acentos; cada distrito tiene una sola grafía dentro de su entidad.
+- `etiqueta_impresa`: el nombre como se lee en el impreso.
+- `poblacion_h`, `poblacion_m` y `poblacion_t`: la población de hecho, tomada del cuadro de edades.
+- `fuente_coordenadas` y `fuente_altitud`: el origen de cada coordenada y de cada altitud.
+
+::: {.nota}
+La altitud es la de la localidad moderna del catálogo de INEGI que
+corresponde a la cabecera. Es una aproximación a la altitud del
+asentamiento en 1900.
+:::
+
+## Las tablas temáticas
+
+Los doce temas tienen las mismas cinco columnas.
+
+```{r}
+head(instruccion)
+```
+
+| Columna | Contenido |
+|:--|:--|
+| `id` | Clave de la unidad en `municipios` |
+| `categoria` | Código de la categoría (ver `diccionario`) |
+| `sexo` | `hombres`, `mujeres` o `total` |
+| `valor` | Recuento impreso |
+| `confianza` | Calidad del enlace entre el cuadro y la unidad: `alta`, `media` o `baja` |
+
+Una fila corresponde a una combinación de unidad, categoría y sexo.
+Algunos cuadros solo traen el total y no tienen filas para `hombres`
+ni para `mujeres`.
+
+La confianza `alta` indica que un total del cuadro coincide con la
+población de la unidad. La confianza `media` indica que el enlace se
+hizo por el nombre y la posición en el cuadro, sin un total que lo
+confirme.
+
+```{r}
+table(instruccion$confianza)
+```
+
+## Buscar categorías
+
+El `diccionario` traduce los códigos a las etiquetas del impreso.
+
+```{r}
+subset(diccionario, tema == "instruccion", select = c(categoria, etiqueta, es_total))
+```
+
+```{r}
+subset(diccionario, tema == "ocupacion" & grepl("zapat", etiqueta, ignore.case = TRUE),
+       select = c(categoria, etiqueta))
+```
+
+::: {.cuidado}
+La columna `es_total` marca las categorías que son sumas de otras. Si
+suma todas las categorías de un tema, excluya las filas con
+`es_total == "si"`; de lo contrario contará dos veces a las mismas
+personas.
+:::
+
+En el tema `edades`, el prefijo indica la unidad de medida: `d` para
+días, `m` para meses y `a` para años. Así, `d1_10` es «de 1 a 10 días»
+y `a6_10` es «de 6 a 10 años».
+
+## Formato largo: `censo_largo()`
+
+`censo_largo()` devuelve el tema y le añade las columnas de
+`municipios`. Con `geografia = FALSE` devuelve solo las cinco columnas
+del tema.
+
+```{r}
+zapateros <- subset(
+  censo_largo("ocupacion"),
+  categoria == "zapateros" & sexo == "total",
+  select = c(id, entidad, municipio, valor, confianza)
+)
+head(zapateros[order(-zapateros$valor), ])
+```
+
+## Formato ancho: `censo_ancho()`
+
+`censo_ancho()` elige un sexo y pone cada categoría en su propia
+columna. Las unidades sin dato para una categoría quedan como `NA`.
+
+| Argumento | Valores | Efecto |
+|:--|:--|:--|
+| `tema` | uno de `temas()` | Tabla de origen |
+| `sexo` | `"total"`, `"hombres"`, `"mujeres"` | Sexo que se conserva |
+| `geografia` | `TRUE` / `FALSE` | Añade las columnas de `municipios` |
+| `solo_confianza_alta` | `TRUE` / `FALSE` | Descarta los enlaces de confianza media o baja |
+
+```{r}
+ins <- censo_ancho("instruccion", sexo = "total", solo_confianza_alta = TRUE)
+ins$tasa_lee_escribe <- 100 * ins$lee_escribe / ins$poblacion_t
+head(ins[, c("entidad", "municipio", "lee_escribe", "poblacion_t", "tasa_lee_escribe")])
+```
+
+El denominador de esta tasa es la población total, menores incluidos.
+
+## Unir temas
+
+Para unir dos temas, elija primero una sola fila por unidad en cada
+uno (una categoría y un sexo) y después únalos por `id`.
+
+```{r}
+catolicos <- subset(cultos, categoria == "catolicos" & sexo == "total",
+                    select = c(id, valor))
+names(catolicos)[2] <- "catolicos"
+castellano <- subset(idioma, categoria == "castellano" & sexo == "total",
+                     select = c(id, valor))
+names(castellano)[2] <- "castellano"
+dos <- merge(catolicos, castellano, by = "id")
+dos <- merge(municipios[, c("id", "entidad", "municipio", "poblacion_t")], dos, by = "id")
+head(dos)
+```
+
+`merge()` conserva solo las unidades que aparecen en ambos temas. Para
+conservar todas las unidades de `municipios`, use `all.x = TRUE`.
+
+## Agregar por distrito o entidad
+
+Las unidades se agregan con `aggregate()` o con cualquier otra
+herramienta de agrupación.
+
+```{r}
+lee <- subset(censo_largo("instruccion"),
+              categoria == "lee_escribe" & sexo == "total" & !is.na(valor))
+por_distrito <- aggregate(cbind(valor, poblacion_t) ~ entidad + distrito,
+                          data = lee, FUN = sum)
+por_distrito$tasa <- round(100 * por_distrito$valor / por_distrito$poblacion_t, 1)
+head(por_distrito[por_distrito$entidad == "Jalisco", ])
+```
+
+::: {.cuidado}
+Antes de sumar, elimine los `NA`. Una unidad sin dato no equivale a
+una unidad con cero.
+:::
+
+## Cobertura
+
+No todas las unidades tienen todos los temas. Esta tabla cuenta, para
+cada tema, cuántas unidades de `municipios` tienen al menos una fila.
+
+```{r}
+cobertura <- vapply(temas(), function(t) {
+  length(unique(censo_largo(t, geografia = FALSE)$id))
+}, integer(1))
+data.frame(tema = names(cobertura), unidades = cobertura,
+           de = nrow(municipios), row.names = NULL)
+```
+
+::: {.nota}
+Dos huecos afectan a todos los temas. De **Oaxaca**, el paquete solo
+incluye los nueve distritos del tomo III, que reúnen alrededor del 17 %
+de su población. **Tlaxcala** no está incluida.
+:::
+
+```{r}
+sum(municipios$entidad == "Oaxaca")
+"Tlaxcala" %in% municipios$entidad
+```
+
+## Cartografía
+
+El archivo GeoPackage se puede abrir en QGIS o leer con **sf**. Las seis
+capas están en WGS 84 (EPSG:4326).
+
+```{r, eval = tiene_sf}
+archivo <- system.file("gis", "porfiriato.gpkg", package = "porfiriato")
+sf::st_layers(archivo)
+```
+
+La capa `censo_1900` contiene los puntos de `municipios` y usa la misma
+clave `id`, así que se puede unir con cualquier tema.
+
+```{r mapa, eval = tiene_sf, fig.width = 6.4, fig.height = 4.2, fig.alt = "Puntos de las unidades censales sobre los contornos estatales; el tamaño del punto es proporcional a la población que sabía leer y escribir."}
+puntos <- sf::st_read(archivo, layer = "censo_1900", quiet = TRUE)
+estados <- sf::st_read(archivo, layer = "estados_1885", quiet = TRUE)
+puntos <- merge(puntos, lee[, c("id", "valor")], by = "id")
+
+par(mar = c(0, 0, 0, 0))
+plot(sf::st_geometry(estados), col = "#f9f3e3", border = "#c9bfae")
+plot(sf::st_geometry(puntos), add = TRUE, pch = 16,
+     cex = sqrt(puntos$valor / max(puntos$valor)) * 2.4,
+     col = grDevices::adjustcolor("#a34831", alpha.f = 0.55))
+```
+
+Las capas `distritos`, `educacion_gis` y `localidades_gis` proceden de
+otros archivos de trabajo y no se enlazan directamente con `id`. La
+procedencia de cada capa está en `?cartografia`.
+
+::: {.cuidado}
+La capa `desierto_lacandones` es el área que se añadió a Chiapas y a
+Chilón. Ya está incluida en esas dos geometrías, así que no debe
+sumarse otra vez.
+:::
+
+## Erratas, fuentes y cita
+
+Las cifras reproducen el impreso, incluidas sus erratas. Las erratas
+encontradas durante la transcripción están documentadas en un archivo
+del paquete, y las fuentes de los datos, en otro.
+
+```{r, eval = FALSE}
+file.show(system.file("ERRATAS.md", package = "porfiriato"))
+file.show(system.file("SOURCES.md", package = "porfiriato"))
+citation("porfiriato")
+```
+
+<footer class="pie">
+<p>porfiriato `r version` · Dante Gerardo Sánchez · CC BY 4.0</p>
+<p><a href="porfiriato-en.html" hreflang="en">Read this guide in English</a></p>
+</footer>
+
+<script>
+// Anclas junto a los títulos y resaltado del índice al desplazarse
+document.querySelectorAll(".section.level2, .section.level3, section.level2, section.level3").forEach(function (s) {
+  var h = s.querySelector("h2, h3");
+  if (!h || !s.id) return;
+  var a = document.createElement("a");
+  a.href = "#" + s.id; a.className = "ancla"; a.textContent = "#"; a.setAttribute("aria-hidden", "true");
+  h.appendChild(a);
+});
+(function () {
+  var enlaces = Array.prototype.slice.call(document.querySelectorAll("#TOC a"));
+  var secciones = enlaces.map(function (a) {
+    return document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+  });
+  function marcar() {
+    var i = 0;
+    secciones.forEach(function (s, j) { if (s && s.getBoundingClientRect().top < 120) i = j; });
+    enlaces.forEach(function (a, j) { a.classList.toggle("activo", j === i); });
+  }
+  window.addEventListener("scroll", marcar, { passive: true });
+  marcar();
+})();
+</script>

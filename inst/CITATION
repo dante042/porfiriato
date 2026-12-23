@@ -1,0 +1,5 @@
+bibentry("Manual",
+  title = "porfiriato: Mexican Census of 1900 and Historical Cartography",
+  author = person("Dante Gerardo", "Sánchez"),
+  year = "2026",
+  note = paste("R package version", meta$Version))

@@ -1,0 +1,34 @@
+url: https://dante042.github.io/porfiriato/
+lang: es
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#a34831"
+    link-color: "#a34831"
+    navbar-bg: "#f9f3e3"
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
+  components:
+    intro:
+      text: Guía de uso
+      href: articles/porfiriato.html
+    articles:
+      text: Viñetas
+      menu:
+      - text: Guía de uso (español)
+        href: articles/porfiriato.html
+      - text: User guide (English)
+        href: articles/porfiriato-en.html
+reference:
+- title: Funciones
+  contents: [temas, censo_ancho, censo_largo]
+- title: Geografía y diccionario
+  contents: [municipios, diccionario, temas_censo, cartografia]
+- title: Temas del Censo de 1900
+  contents: [cultos, defectos_fisicos, edades, estado_civil, habitaciones, idioma,
+    instruccion, lugar_nacimiento, nacionalidad, ocupacion, profesores, residencia]
+- title: Industria, 1879–1912
+  contents: [industria, fabricas_1879, industria_df_1879, textiles_1911, negocios_df_1888,
+    aperturas_df_1889, plantas_1900, alumbrado_1900, capital_sociedades]

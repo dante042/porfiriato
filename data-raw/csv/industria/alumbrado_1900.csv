@@ -1,0 +1,57 @@
+poblacion,estado,lat,lon,año_instalacion,lamparas_arco,lamparas_incandescentes,poblacion_municipio_1900,ubicacion,id
+México,Distrito Federal,19.4319548373,-99.1327991429,1881,876,127,368898,cabecera municipal 1900,df-I:t0:f10
+Toluca,México,19.2934880556,-99.6573166667,1889,300,0,63758,cabecera municipal 1900,mex-I:t0:f1
+Puebla,Puebla,19.0438599997,-98.1975599996,1888,224,0,98932,cabecera municipal 1900,pue-I:t0:f1
+Guadalajara,Jalisco,20.6668200001,-103.3918200001,1885,200,0,101208,cabecera municipal 1900,jal-I:t0:f1
+Morelia,Michoacán,19.7033838889,-101.1920463889,1888,168,350,67683,cabecera municipal 1900,mich-I:t0:f1
+Mérida,Yucatán,20.9675372222,-89.6243916667,1892,150,0,57162,cabecera municipal 1900,yuc-I:t0:f1
+San Luis Potosí,San Luis Potosí,22.151655,-100.9769580556,1888,118,0,82479,cabecera municipal 1900,slp-I:t0:f1
+Tacubaya,Distrito Federal,19.4004492883,-99.1881837989,1888,121,0,20177,cabecera municipal 1900,df-I:t0:f21
+Tampico,Tamaulipas,22.2851899997,-97.8777700002,1893,103,0,17569,cabecera municipal 1900,tamps-I:t0:f32
+Jalapa,Veracruz,19.5312399996,-96.9158900002,1898,95,0,22073,cabecera municipal 1900,ver-I:t0:f1
+Zacatecas,Zacatecas,22.7684300001,-102.5814100004,1891,90,0,34438,cabecera municipal 1900,zac-I:t0:f1
+Culiacán,Sinaloa,24.7903199997,-107.38782,1895,85,0,44344,cabecera municipal 1900,sin-I:t0:f1
+Pachuca,Hidalgo,20.1223597222,-98.7370005556,1892,85,0,50981,cabecera municipal 1900,hgo-I:t0:f1
+Oaxaca,Oaxaca,17.06,-96.72,,80,290,,aproximada a mano,
+Guaymas,Sonora,27.9235699999,-110.8894899998,,75,0,9758,cabecera municipal 1900,son-II:t0:f10
+Hermosillo,Sonora,29.1026000003,-110.97732,,75,0,17618,cabecera municipal 1900,son-I:t0:f19
+Saltillo,Coahuila,25.4216647222,-100.9997211111,,64,0,40442,cabecera municipal 1900,coah-I:t0:f1
+Córdoba,Veracruz,18.8943838889,-96.9353491667,1896,60,100,20612,cabecera municipal 1900,ver-II:t0:f20
+Mazatlán,Sinaloa,23.2329,-106.4061999996,1895,60,0,38298,cabecera municipal 1900,sin-I:t0:f4
+Querétaro,Querétaro,20.5933911111,-100.3899572222,1890,60,120,42925,cabecera municipal 1900,qro-I:t0:f1
+Santa Rosalía,Baja California,26.891565,-111.9814005556,1899,15,0,12772,cabecera municipal 1900,bc-I:t0:f6
+Durango,Durango,24.0277166667,-104.653175,1897,52,350,49916,cabecera municipal 1900,dgo-I:t0:f1
+Veracruz,Veracruz,19.1809499998,-96.1429000001,1895,50,100,32663,cabecera municipal 1900,ver-I:t0:f19
+Chilpancingo,Guerrero,17.5506000002,-99.5057800001,1890,40,200,18448,cabecera municipal 1900,gro-I:t0:f1
+Monterrey,Nuevo León,25.6646972222,-100.3108916667,1889,38,0,72963,cabecera municipal 1900,nl-I:t0:f1
+Torreón,Coahuila,25.5438900001,-103.4189800004,1898,37,0,23190,cabecera municipal 1900,coah-II:t0:f2
+Coatepec,Veracruz,19.4546605556,-96.9602741667,1898,35,0,17125,cabecera municipal 1900,ver-III:t0:f14
+Cuernavaca,Morelos,18.9260999999,-99.2307499997,,32,180,20899,cabecera municipal 1900,mor-I:t0:f1
+Orizaba,Veracruz,18.8519500003,-97.0995699996,1895,31,149,32894,cabecera municipal 1900,ver-I:t0:f35
+Guadalupe Hidalgo,Distrito Federal,19.4829452778,-99.1134708333,1886,30,0,11712,cabecera municipal 1900,df-II:t0:f9
+Celaya,Guanajuato,20.52,-100.81,1899,28,0,,aproximada a mano,
+León,Guanajuato,21.1219719444,-101.6831997222,1898,25,50,93932,cabecera municipal 1900,gto-I:t0:f2
+Ciudad Lerdo,Durango,25.5339899996,-103.5189799996,,18,87,41422,cabecera municipal 1900,dgo-I:t0:f5
+Monclova,Coahuila,26.9012422222,-101.4172244444,1896,15,100,14580,cabecera municipal 1900,coah-I:t0:f6
+Teocelo,Veracruz,19.3862505556,-96.9721769444,1898,10,0,7370,cabecera municipal 1900,ver-III:t0:f20
+Gómez Palacio,Durango,25.57,-103.5,,8,15,,aproximada a mano,
+El Salto,Jalisco,20.5088800001,-103.1702499999,1885,8,0,8217,cabecera municipal 1900,jal-I:t0:f6
+Concepción del Oro,Zacatecas,24.6131688889,-101.4204838889,1891,7,0,10533,cabecera municipal 1900,zac-II:t1:f12
+Guanajuato,Guanajuato,21.0185800003,-101.2591000001,1898,5,440,80405,cabecera municipal 1900,gto-I:t0:f1
+Juanacatlán,Jalisco,20.5088800001,-103.1702499999,,5,0,8217,cabecera municipal 1900,jal-I:t0:f6
+Río Blanco,Veracruz,18.838865,-97.139525,1892,4,30,5023,cabecera municipal 1900,ver-II:t0:f17
+Irapuato,Guanajuato,20.6767499999,-101.35628,,0,1100,50580,cabecera municipal 1900,gto-I:t0:f9
+Zamora,Michoacán,19.9835794444,-102.2859577778,1897,0,1100,21310,cabecera municipal 1900,mich-I:t0:f15
+Uruapan,Michoacán,19.4208875,-102.0627991667,1896,0,750,16565,cabecera municipal 1900,mich-I:t0:f25
+Aguascalientes,Aguascalientes,21.8798227778,-102.2960466667,,0,423,56244,cabecera municipal 1900,ags-I:t0:f1
+Tulancingo,Hidalgo,20.080605,-98.3680727778,,0,400,14660,cabecera municipal 1900,hgo-I:t0:f18
+Pénjamo,Guanajuato,20.43108,-101.7226100003,1899,0,300,53495,cabecera municipal 1900,gto-I:t0:f3
+Valle de Santiago,Guanajuato,20.3914000003,-101.1922199996,1899,0,300,42358,cabecera municipal 1900,gto-I:t0:f10
+Pátzcuaro,Michoacán,19.5135977778,-101.6101163889,1899,0,165,29107,cabecera municipal 1900,mich-III:t0:f8
+C. Porfirio Díaz,Coahuila,28.70007,-100.5235299996,1890,0,160,13468,cabecera municipal 1900,coah-I:t0:f23
+Laredo,Tamaulipas,27.4762900001,-99.5163900001,,0,158,7984,cabecera municipal 1900,tamps-I:t0:f14
+Parras,Coahuila,25.4421200003,-102.1801700003,1896,0,140,18113,cabecera municipal 1900,coah-I:t0:f20
+Ventanas,Durango,24.08,-105.8,1898,0,60,,aproximada a mano,
+Angangueo,Michoacán,19.62056,-100.2843599997,,0,50,13971,cabecera municipal 1900,mich-II:t0:f15
+Ensenada de Todos Santos,Baja California,31.8714899999,-116.6007099997,1891,0,31,7583,cabecera municipal 1900,bc-I:t0:f9
+Candelaria,,,,1892,0,25,,sin ubicar,

@@ -1,0 +1,10 @@
+pandoc: '3.10'
+pkgdown: 2.1.3
+pkgdown_sha: ~
+articles:
+  porfiriato-en: porfiriato-en.html
+  porfiriato: porfiriato.html
+last_built: 2026-12-23T14:34Z
+urls:
+  reference: https://dante042.github.io/porfiriato/reference
+  article: https://dante042.github.io/porfiriato/articles

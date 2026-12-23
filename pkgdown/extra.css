@@ -1,0 +1,4 @@
+/* Dentro de pkgdown la barra propia de la viñeta sobra: pkgdown ya pone menú. */
+.barra, h1.title { display: none !important; }
+/* La viñeta trae su propia cabecera con logo: se quita la de pkgdown para no duplicar. */
+main:has(.cabecera) > .page-header { display: none; }

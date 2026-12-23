@@ -1,0 +1,634 @@
+tema,categoria,etiqueta,es_total,descripcion_tema
+edades,poblacion,Población,si,Población por sexo y grupos de edad
+edades,d1_10,De 1 a 10 días,no,Población por sexo y grupos de edad
+edades,d11_20,De 11 a 20 días,no,Población por sexo y grupos de edad
+edades,d21_30,De 21 a 30 días,no,Población por sexo y grupos de edad
+edades,m2_6,De 2 a 6 meses,no,Población por sexo y grupos de edad
+edades,m7_12,De 7 a 12 meses,no,Población por sexo y grupos de edad
+edades,a2,2 años,no,Población por sexo y grupos de edad
+edades,a3,3 años,no,Población por sexo y grupos de edad
+edades,a4,4 años,no,Población por sexo y grupos de edad
+edades,a5,5 años,no,Población por sexo y grupos de edad
+edades,a6_10,De 6 a 10 años,no,Población por sexo y grupos de edad
+edades,a11_15,De 11 a 15 años,no,Población por sexo y grupos de edad
+edades,a16_20,De 16 a 20 años,no,Población por sexo y grupos de edad
+edades,a21_25,De 21 a 25 años,no,Población por sexo y grupos de edad
+edades,a26_30,De 26 a 30 años,no,Población por sexo y grupos de edad
+edades,a31_35,De 31 a 35 años,no,Población por sexo y grupos de edad
+edades,a36_40,De 36 a 40 años,no,Población por sexo y grupos de edad
+edades,a41_45,De 41 a 45 años,no,Población por sexo y grupos de edad
+edades,a46_50,De 46 a 50 años,no,Población por sexo y grupos de edad
+edades,a51_55,De 51 a 55 años,no,Población por sexo y grupos de edad
+edades,a56_60,De 56 a 60 años,no,Población por sexo y grupos de edad
+edades,a61_65,De 61 a 65 años,no,Población por sexo y grupos de edad
+edades,a66_70,De 66 a 70 años,no,Población por sexo y grupos de edad
+edades,a71_75,De 71 a 75 años,no,Población por sexo y grupos de edad
+edades,a76_80,De 76 a 80 años,no,Población por sexo y grupos de edad
+edades,a81_85,De 81 a 85 años,no,Población por sexo y grupos de edad
+edades,a86_90,De 86 a 90 años,no,Población por sexo y grupos de edad
+edades,a91_95,De 91 a 95 años,no,Población por sexo y grupos de edad
+edades,a96_100,De 96 a 100 años,no,Población por sexo y grupos de edad
+edades,a100_mas,Más de 100 años,no,Población por sexo y grupos de edad
+edades,se_ignora,Se ignora,no,Población por sexo y grupos de edad
+edades,total,Total,si,Población por sexo y grupos de edad
+estado_civil,menores_de_edad,Menores de edad,no,Estado civil
+estado_civil,solteros,Solteros,no,Estado civil
+estado_civil,casados,Casados,no,Estado civil
+estado_civil,viudos,Viudos,no,Estado civil
+estado_civil,se_ignora,Se ignora,no,Estado civil
+estado_civil,total_general,Total general,si,Estado civil
+instruccion,lee_escribe,Lee escribe,no,"Instrucción elemental (lee y escribe, solo lee, no lee)"
+instruccion,solo_lee,Solo lee,no,"Instrucción elemental (lee y escribe, solo lee, no lee)"
+instruccion,no_lee_12,No lee 12,no,"Instrucción elemental (lee y escribe, solo lee, no lee)"
+instruccion,no_lee_menores,No lee menores,no,"Instrucción elemental (lee y escribe, solo lee, no lee)"
+instruccion,se_ignora,Se ignora,no,"Instrucción elemental (lee y escribe, solo lee, no lee)"
+instruccion,total,Total,si,"Instrucción elemental (lee y escribe, solo lee, no lee)"
+idioma,castellano,Castellano,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,aleman,Aleman,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,chino,Chino,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,dinamarques,Dinamarques,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,frances,Frances,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,hungaro,Hungaro,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,ingles,Ingles,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,italiano,Italiano,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,sueco,Sueco,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,suizo,Suizo,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,idiomas_mexicanos,Idiomas mexicanos,si,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,idiomas_extranjeros,Idiomas extranjeros,si,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,total_general,Total general,si,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,cahuillo,Cahuillo,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,cucapa,Cucapa,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,yaqui,Yaqui,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,yuma,Yuma,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,arabe,Arabe,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,griego,Griego,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,holandes,Holandes,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,japones,Japones,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,portugues,Portugues,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,ruso,Ruso,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,mayo,Mayo,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,otomi,Otomi,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,mexicano,Mexicano,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,pima,Pima,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,tarahumara,Tarahumara,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,tehuima,Tehuima,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,tepehua,Tepehua,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,se_ignora,Se ignora,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,chanabal,Chanabal,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,chol,Chol,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,huichol,Huichol,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,kakchikel,Kakchikel,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,mame,Mame,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,seltal,Seltal,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,tacana,Tacana,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,tlamama,Tlamama,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,tojolabal,Tojolabal,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,tzendal,Tzendal,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,tzotzil,Tzotzil,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,zapoteco,Zapoteco,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,zoque,Zoque,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,kikapoo,Kikapoo,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,tarasco,Tarasco,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,totonaco,Totonaco,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,mazahua,Mazahua,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,mazateco,Mazateco,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,mixe,Mixe,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,mixteco,Mixteco,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,opata,Opata,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,pame,Pame,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,se_ignora_entre_mexicanos,Se ignora entre mexicanos,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,hebreo,Hebreo,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,cora,Cora,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,amuzgo,Amuzgo,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,cuitlateco,Cuitlateco,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,tlapaneco,Tlapaneco,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,cahita,Cahita,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,chichimeca,Chichimeca,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,maya,Maya,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,se_ignora_mexicano,Se ignora mexicano,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,se_ignora_extranjero,Se ignora extranjero,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,matlatzinca,Matlatzinca,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,huasteco,Huasteco,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,turco,Turco,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,cuicateco,Cuicateco,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,chatino,Chatino,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,chinanteco,Chinanteco,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,chocho,Chocho,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,chontal,Chontal,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,huave,Huave,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,popoloco,Popoloco,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,trique,Trique,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,sumas_mexicanas,Sumas mexicanas,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,guarigia,Guarigia,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,papago,Papago,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,servio,Servio,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,sueco_noruego,Sueco noruego,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+idioma,persa,Persa,no,"Idioma hablado (castellano, lenguas indígenas, extranjeras)"
+cultos,catolicos,Catolicos,no,Población por culto
+cultos,protestantes,Protestantes,no,Población por culto
+cultos,budistas,Budistas,no,Población por culto
+cultos,sin_culto,Sin culto,no,Población por culto
+cultos,total_general,Total general,si,Población por culto
+cultos,israelitas,Israelitas,no,Población por culto
+cultos,griegos,Griegos,no,Población por culto
+cultos,mahometanos,Mahometanos,no,Población por culto
+cultos,mormones,Mormones,no,Población por culto
+cultos,se_ignora,Se ignora,no,Población por culto
+cultos,confucios,Confucios,no,Población por culto
+cultos,deistas,Deistas,no,Población por culto
+lugar_nacimiento,aguascalientes,Aguascalientes,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,baja_california,Baja california,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,campeche,Campeche,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,coahuila,Coahuila,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,colima,Colima,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,chiapas,Chiapas,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,chihuahua,Chihuahua,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,distrito_federal,Distrito federal,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,durango,Durango,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,guanajuato,Guanajuato,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,guerrero,Guerrero,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,hidalgo,Hidalgo,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,jalisco,Jalisco,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,mexico,Mexico,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,michoacan,Michoacan,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,morelos,Morelos,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,nuevo_leon,Nuevo leon,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,oaxaca,Oaxaca,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,puebla,Puebla,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,queretaro,Queretaro,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,san_luis_potosi,San luis potosi,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,sinaloa,Sinaloa,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,sonora,Sonora,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,tabasco,Tabasco,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,tamaulipas,Tamaulipas,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,tepic,Tepic,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,tlaxcala,Tlaxcala,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,veracruz,Veracruz,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,yucatan,Yucatan,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,zacatecas,Zacatecas,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_alemania,Alemania,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_austria_hungria,Austria hungria,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_canada,Canada,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_china,China,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_dinamarca,Dinamarca,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_ecuador,Ecuador,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_espana,Espana,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_estados_unidos,Estados unidos,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_francia,Francia,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_gran_bretana,Gran bretana,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_italia,Italia,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_suecia_noruega,Suecia noruega,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_suiza,Suiza,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,nacidos_republica,Nacidos republica,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,extranjeros_residentes,Extranjeros residentes,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,total_general,Total general,si,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_arabia,Arabia,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_belgica,Belgica,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_colombia,Colombia,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_costa_rica,Costa rica,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_cuba,Cuba,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_chile,Chile,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_grecia,Grecia,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_guatemala,Guatemala,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_holanda,Holanda,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_japon,Japon,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_peru,Peru,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_portugal,Portugal,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_rusia,Rusia,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_venezuela,Venezuela,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,se_ignora,Se ignora,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_argentina,Argentina,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_brasil,Brasil,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_turquia,Turquia,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_australia,Australia,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_honduras,Honduras,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_nicaragua,Nicaragua,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,nacimiento_se_ignora,Nacimiento se ignora,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_el_salvador,El salvador,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_uruguay,Uruguay,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_bolivia,Bolivia,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_egipto,Egipto,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_haiti_santo_domingo,Haiti santo domingo,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_santo_domingo,Santo domingo,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_se_ignora,Se ignora,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_filipinas,Filipinas,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_marruecos,Marruecos,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_sud_africa,Sud africa,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_paraguay,Paraguay,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_servia,Servia,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,pais_persia,Persia,no,Lugar de nacimiento (entidad o país)
+lugar_nacimiento,otra_transvaal,Otra transvaal,no,Lugar de nacimiento (entidad o país)
+nacionalidad,alemana,Alemana,no,Nacionalidad
+nacionalidad,austro_hungara,Austro hungara,no,Nacionalidad
+nacionalidad,canadense,Canadense,no,Nacionalidad
+nacionalidad,china,China,no,Nacionalidad
+nacionalidad,dinamarquesa,Dinamarquesa,no,Nacionalidad
+nacionalidad,ecuatoriana,Ecuatoriana,no,Nacionalidad
+nacionalidad,espanola,Espanola,no,Nacionalidad
+nacionalidad,francesa,Francesa,no,Nacionalidad
+nacionalidad,inglesa,Inglesa,no,Nacionalidad
+nacionalidad,italiana,Italiana,no,Nacionalidad
+nacionalidad,mexicana,Mexicana,no,Nacionalidad
+nacionalidad,norteamericana,Norteamericana,no,Nacionalidad
+nacionalidad,noruega,Noruega,no,Nacionalidad
+nacionalidad,suiza,Suiza,no,Nacionalidad
+nacionalidad,conservan_total,Conservan total,no,Nacionalidad
+nacionalidad,total_general,Total general,si,Nacionalidad
+nacionalidad,arabe,Arabe,no,Nacionalidad
+nacionalidad,belga,Belga,no,Nacionalidad
+nacionalidad,colombiana,Colombiana,no,Nacionalidad
+nacionalidad,costarricense,Costarricense,no,Nacionalidad
+nacionalidad,cubana,Cubana,no,Nacionalidad
+nacionalidad,chilena,Chilena,no,Nacionalidad
+nacionalidad,filipina,Filipina,no,Nacionalidad
+nacionalidad,griega,Griega,no,Nacionalidad
+nacionalidad,guatemalteca,Guatemalteca,no,Nacionalidad
+nacionalidad,holandesa,Holandesa,no,Nacionalidad
+nacionalidad,japonesa,Japonesa,no,Nacionalidad
+nacionalidad,peruana,Peruana,no,Nacionalidad
+nacionalidad,portuguesa,Portuguesa,no,Nacionalidad
+nacionalidad,rusa,Rusa,no,Nacionalidad
+nacionalidad,sueca,Sueca,no,Nacionalidad
+nacionalidad,venezolana,Venezolana,no,Nacionalidad
+nacionalidad,origen_alemanes,Origen alemanes,no,Nacionalidad
+nacionalidad,origen_austriacos,Origen austriacos,no,Nacionalidad
+nacionalidad,origen_belgas,Origen belgas,no,Nacionalidad
+nacionalidad,origen_cubanos,Origen cubanos,no,Nacionalidad
+nacionalidad,origen_chinos,Origen chinos,no,Nacionalidad
+nacionalidad,origen_ecuatorianos,Origen ecuatorianos,no,Nacionalidad
+nacionalidad,origen_espanoles,Origen espanoles,no,Nacionalidad
+nacionalidad,origen_franceses,Origen franceses,no,Nacionalidad
+nacionalidad,origen_ingleses,Origen ingleses,no,Nacionalidad
+nacionalidad,origen_italianos,Origen italianos,no,Nacionalidad
+nacionalidad,origen_norteamericanos,Origen norteamericanos,no,Nacionalidad
+nacionalidad,origen_peruanos,Origen peruanos,no,Nacionalidad
+nacionalidad,origen_portugueses,Origen portugueses,no,Nacionalidad
+nacionalidad,origen_suecos,Origen suecos,no,Nacionalidad
+nacionalidad,origen_suizos,Origen suizos,no,Nacionalidad
+nacionalidad,extranjeros_nacionalizados_mexicanos,Extranjeros nacionalizados mexicanos,no,Nacionalidad
+nacionalidad,otra_p36_c10,Otra p36 c10,no,Nacionalidad
+nacionalidad,otra_p37_c1,Otra p37 c1,no,Nacionalidad
+nacionalidad,otra_p37_c2,Otra p37 c2,no,Nacionalidad
+nacionalidad,otra_p37_c3,Otra p37 c3,no,Nacionalidad
+nacionalidad,otra_p38_c1,Otra p38 c1,no,Nacionalidad
+nacionalidad,otra_p38_c2,Otra p38 c2,no,Nacionalidad
+nacionalidad,otra_p38_c6,Otra p38 c6,no,Nacionalidad
+nacionalidad,otra_p38_c7,Otra p38 c7,no,Nacionalidad
+nacionalidad,otra_p38_c11,Otra p38 c11,no,Nacionalidad
+nacionalidad,otra_p39_c1,Otra p39 c1,no,Nacionalidad
+nacionalidad,argentina,Argentina,no,Nacionalidad
+nacionalidad,brasilena,Brasilena,no,Nacionalidad
+nacionalidad,australiana,Australiana,no,Nacionalidad
+nacionalidad,nicaraguense,Nicaraguense,no,Nacionalidad
+nacionalidad,mexicanos_nacionalizados_extranjeros,Mexicanos nacionalizados extranjeros,no,Nacionalidad
+nacionalidad,se_ignora,Se ignora,no,Nacionalidad
+nacionalidad,otra_p43_c1,Otra p43 c1,no,Nacionalidad
+nacionalidad,otra_p43_c2,Otra p43 c2,no,Nacionalidad
+nacionalidad,otra_p43_c6,Otra p43 c6,no,Nacionalidad
+nacionalidad,otra_p44_c1,Otra p44 c1,no,Nacionalidad
+nacionalidad,otra_p44_c7,Otra p44 c7,no,Nacionalidad
+nacionalidad,otra_p44_c8,Otra p44 c8,no,Nacionalidad
+nacionalidad,otra_p44_c9,Otra p44 c9,no,Nacionalidad
+nacionalidad,salvadorena,Salvadorena,no,Nacionalidad
+nacionalidad,otra_p46_c4,Otra p46 c4,no,Nacionalidad
+nacionalidad,otra_p23_c1,Otra p23 c1,no,Nacionalidad
+nacionalidad,otra_p23_c2,Otra p23 c2,no,Nacionalidad
+nacionalidad,otra_p23_c6,Otra p23 c6,no,Nacionalidad
+nacionalidad,otra_p24_c7,Otra p24 c7,no,Nacionalidad
+nacionalidad,otra_p24_c8,Otra p24 c8,no,Nacionalidad
+nacionalidad,otra_p24_c9,Otra p24 c9,no,Nacionalidad
+nacionalidad,otra_p26_c4,Otra p26 c4,no,Nacionalidad
+nacionalidad,turca,Turca,no,Nacionalidad
+nacionalidad,otra_p28_c4,Otra p28 c4,no,Nacionalidad
+nacionalidad,otra_p28_c5,Otra p28 c5,no,Nacionalidad
+nacionalidad,otra_p28_c9,Otra p28 c9,no,Nacionalidad
+nacionalidad,otra_p28_c10,Otra p28 c10,no,Nacionalidad
+nacionalidad,otra_p28_c11,Otra p28 c11,no,Nacionalidad
+nacionalidad,otra_p29_c4,Otra p29 c4,no,Nacionalidad
+nacionalidad,boliviana,Boliviana,no,Nacionalidad
+nacionalidad,egipcia,Egipcia,no,Nacionalidad
+nacionalidad,haitiana,Haitiana,no,Nacionalidad
+nacionalidad,uruguaya,Uruguaya,no,Nacionalidad
+nacionalidad,origen_se_ignora,Origen se ignora,no,Nacionalidad
+nacionalidad,origen_rusos,Origen rusos,no,Nacionalidad
+nacionalidad,origen_sueco_noruegos,Origen sueco noruegos,no,Nacionalidad
+nacionalidad,dominicana,Dominicana,no,Nacionalidad
+nacionalidad,hondurena,Hondurena,no,Nacionalidad
+nacionalidad,otra_p2_c4,Otra p2 c4,no,Nacionalidad
+nacionalidad,otra_p2_c5,Otra p2 c5,no,Nacionalidad
+nacionalidad,otra_p2_c6,Otra p2 c6,no,Nacionalidad
+nacionalidad,otra_p2_c7,Otra p2 c7,no,Nacionalidad
+nacionalidad,otra_p2_c8,Otra p2 c8,no,Nacionalidad
+nacionalidad,otra_p3_c1,Otra p3 c1,no,Nacionalidad
+nacionalidad,otra_p3_c2,Otra p3 c2,no,Nacionalidad
+nacionalidad,otra_p3_c3,Otra p3 c3,no,Nacionalidad
+nacionalidad,otra_p4_c1,Otra p4 c1,no,Nacionalidad
+nacionalidad,otra_p4_c5,Otra p4 c5,no,Nacionalidad
+nacionalidad,otra_p4_c9,Otra p4 c9,no,Nacionalidad
+nacionalidad,otra_p5_c4,Otra p5 c4,no,Nacionalidad
+nacionalidad,otra_p5_c5,Otra p5 c5,no,Nacionalidad
+nacionalidad,otra_p5_c6,Otra p5 c6,no,Nacionalidad
+nacionalidad,otra_p5_c7,Otra p5 c7,no,Nacionalidad
+nacionalidad,otra_p6_c1,Otra p6 c1,no,Nacionalidad
+nacionalidad,otra_p6_c2,Otra p6 c2,no,Nacionalidad
+nacionalidad,otra_p6_c3,Otra p6 c3,no,Nacionalidad
+nacionalidad,otra_p6_c4,Otra p6 c4,no,Nacionalidad
+nacionalidad,otra_se_ignora,Otra se ignora,no,Nacionalidad
+nacionalidad,marroqui,Marroqui,no,Nacionalidad
+nacionalidad,sudafricana,Sudafricana,no,Nacionalidad
+nacionalidad,otra_p28_c7,Otra p28 c7,no,Nacionalidad
+nacionalidad,otra_p28_c8,Otra p28 c8,no,Nacionalidad
+nacionalidad,otra_p28_c12,Otra p28 c12,no,Nacionalidad
+nacionalidad,otra_p28_c13,Otra p28 c13,no,Nacionalidad
+nacionalidad,otra_p28_c14,Otra p28 c14,no,Nacionalidad
+nacionalidad,otra_p29_c1,Otra p29 c1,no,Nacionalidad
+nacionalidad,otra_p30_c4,Otra p30 c4,no,Nacionalidad
+nacionalidad,otra_p30_c5,Otra p30 c5,no,Nacionalidad
+nacionalidad,otra_p30_c6,Otra p30 c6,no,Nacionalidad
+nacionalidad,otra_p30_c7,Otra p30 c7,no,Nacionalidad
+nacionalidad,otra_p31_c1,Otra p31 c1,no,Nacionalidad
+nacionalidad,otra_p31_c2,Otra p31 c2,no,Nacionalidad
+nacionalidad,otra_p31_c3,Otra p31 c3,no,Nacionalidad
+nacionalidad,otra_p32_c1,Otra p32 c1,no,Nacionalidad
+nacionalidad,otra_p32_c5,Otra p32 c5,no,Nacionalidad
+nacionalidad,otra_p32_c6,Otra p32 c6,no,Nacionalidad
+nacionalidad,otra_p32_c7,Otra p32 c7,no,Nacionalidad
+nacionalidad,otra_p32_c8,Otra p32 c8,no,Nacionalidad
+nacionalidad,otra_p32_c9,Otra p32 c9,no,Nacionalidad
+nacionalidad,origen_turcos,Origen turcos,no,Nacionalidad
+nacionalidad,paraguaya,Paraguaya,no,Nacionalidad
+nacionalidad,persa,Persa,no,Nacionalidad
+nacionalidad,origen_colombianos,Origen colombianos,no,Nacionalidad
+nacionalidad,santo_domingo,Santo domingo,no,Nacionalidad
+nacionalidad,boera,Boera,no,Nacionalidad
+nacionalidad,servia,Servia,no,Nacionalidad
+nacionalidad,origen_chilenos,Origen chilenos,no,Nacionalidad
+nacionalidad,origen_guatemaltecos,Origen guatemaltecos,no,Nacionalidad
+nacionalidad,austriaca,Austriaca,no,Nacionalidad
+nacionalidad,transvaalense,Transvaalense,no,Nacionalidad
+nacionalidad,origen_japoneses,Origen japoneses,no,Nacionalidad
+nacionalidad,otra_santo_domingo,Otra santo domingo,no,Nacionalidad
+nacionalidad,otra_transvaalense,Otra transvaalense,no,Nacionalidad
+nacionalidad,otra_p29_c2,Otra p29 c2,no,Nacionalidad
+nacionalidad,otra_p29_c3,Otra p29 c3,no,Nacionalidad
+nacionalidad,otra_p29_c5,Otra p29 c5,no,Nacionalidad
+nacionalidad,otra_p29_c6,Otra p29 c6,no,Nacionalidad
+nacionalidad,otra_p30_c10,Otra p30 c10,no,Nacionalidad
+nacionalidad,otra_p30_c11,Otra p30 c11,no,Nacionalidad
+nacionalidad,otra_p30_c12,Otra p30 c12,no,Nacionalidad
+nacionalidad,otra_p31_c4,Otra p31 c4,no,Nacionalidad
+nacionalidad,otra_p31_c5,Otra p31 c5,no,Nacionalidad
+nacionalidad,otra_p31_c6,Otra p31 c6,no,Nacionalidad
+nacionalidad,otra_p33_c4,Otra p33 c4,no,Nacionalidad
+nacionalidad,otra_p33_c5,Otra p33 c5,no,Nacionalidad
+nacionalidad,otra_p33_c6,Otra p33 c6,no,Nacionalidad
+nacionalidad,otra_p34_c1,Otra p34 c1,no,Nacionalidad
+nacionalidad,otra_p34_c2,Otra p34 c2,no,Nacionalidad
+nacionalidad,otra_p34_c3,Otra p34 c3,no,Nacionalidad
+nacionalidad,otra_p34_c7,Otra p34 c7,no,Nacionalidad
+nacionalidad,otra_p34_c8,Otra p34 c8,no,Nacionalidad
+nacionalidad,otra_p34_c9,Otra p34 c9,no,Nacionalidad
+nacionalidad,otra_p34_c10,Otra p34 c10,no,Nacionalidad
+nacionalidad,otra_p34_c11,Otra p34 c11,no,Nacionalidad
+nacionalidad,otra_p34_c12,Otra p34 c12,no,Nacionalidad
+nacionalidad,otra_p34_c13,Otra p34 c13,no,Nacionalidad
+residencia,de_1_ano_o_mas,De 1 ano o mas,no,Residencia (de 1 año o más / transeúntes)
+residencia,no_residente_o_menos_1_ano,No residente o menos 1 ano,no,Residencia (de 1 año o más / transeúntes)
+residencia,total_general,Total general,si,Residencia (de 1 año o más / transeúntes)
+residencia,se_ignora,Se ignora,no,Residencia (de 1 año o más / transeúntes)
+defectos_fisicos,ceguera,Ceguera,no,Defectos físicos y mentales
+defectos_fisicos,sordo_mutismo,Sordo mutismo,no,Defectos físicos y mentales
+defectos_fisicos,idiotismo,Idiotismo,no,Defectos físicos y mentales
+defectos_fisicos,cretinismo,Cretinismo,no,Defectos físicos y mentales
+defectos_fisicos,enagenacion_mental,Enagenacion mental,no,Defectos físicos y mentales
+defectos_fisicos,total_general,Total general,si,Defectos físicos y mentales
+ocupacion,abogados,Abogados,no,Ocupación principal
+ocupacion,agentes_negocios,Agentes negocios,no,Ocupación principal
+ocupacion,arquitectos,Arquitectos,no,Ocupación principal
+ocupacion,dentistas,Dentistas,no,Ocupación principal
+ocupacion,farmaceuticos,Farmaceuticos,no,Ocupación principal
+ocupacion,ingenieros,Ingenieros,no,Ocupación principal
+ocupacion,maestros_obras,Maestros obras,no,Ocupación principal
+ocupacion,mecanicos,Mecanicos,no,Ocupación principal
+ocupacion,medicos_alopatas,Medicos alopatas,no,Ocupación principal
+ocupacion,notarios,Notarios,no,Ocupación principal
+ocupacion,parteras,Parteras,no,Ocupación principal
+ocupacion,agricultores,Agricultores,no,Ocupación principal
+ocupacion,ganaderos,Ganaderos,no,Ocupación principal
+ocupacion,jardineros_hortelanos,Jardineros hortelanos,no,Ocupación principal
+ocupacion,admin_dependientes_campo,Admin dependientes campo,no,Ocupación principal
+ocupacion,peones_campo,Peones campo,no,Ocupación principal
+ocupacion,admin_minas,Admin minas,no,Ocupación principal
+ocupacion,mineros,Mineros,no,Ocupación principal
+ocupacion,obreros_haciendas_beneficio,Obreros haciendas beneficio,no,Ocupación principal
+ocupacion,banqueros,Banqueros,no,Ocupación principal
+ocupacion,corredores,Corredores,no,Ocupación principal
+ocupacion,comerciantes,Comerciantes,no,Ocupación principal
+ocupacion,dependientes_comercio,Dependientes comercio,no,Ocupación principal
+ocupacion,vendedores_ambulantes,Vendedores ambulantes,no,Ocupación principal
+ocupacion,empleados_publicos,Empleados publicos,no,Ocupación principal
+ocupacion,jefes_oficiales_ejercito,Jefes oficiales ejercito,no,Ocupación principal
+ocupacion,policia,Policia,no,Ocupación principal
+ocupacion,tropa,Tropa,no,Ocupación principal
+ocupacion,sacerdotes_catolicos,Sacerdotes catolicos,no,Ocupación principal
+ocupacion,sacerdotes_otros_cultos,Sacerdotes otros cultos,no,Ocupación principal
+ocupacion,profesores,Profesores,no,Ocupación principal
+ocupacion,estudiantes,Estudiantes,no,Ocupación principal
+ocupacion,escolares,Escolares,no,Ocupación principal
+ocupacion,propietarios,Propietarios,no,Ocupación principal
+ocupacion,admin_est_industriales,Admin est industriales,no,Ocupación principal
+ocupacion,afiladores,Afiladores,no,Ocupación principal
+ocupacion,albaniles,Albaniles,no,Ocupación principal
+ocupacion,alfareros,Alfareros,no,Ocupación principal
+ocupacion,almidoneros,Almidoneros,no,Ocupación principal
+ocupacion,arrieros,Arrieros,no,Ocupación principal
+ocupacion,bordadoras,Bordadoras,no,Ocupación principal
+ocupacion,caleros,Caleros,no,Ocupación principal
+ocupacion,canoeros,Canoeros,no,Ocupación principal
+ocupacion,cantantes,Cantantes,no,Ocupación principal
+ocupacion,canteros,Canteros,no,Ocupación principal
+ocupacion,carboneros,Carboneros,no,Ocupación principal
+ocupacion,carpinteros,Carpinteros,no,Ocupación principal
+ocupacion,carretoneros,Carretoneros,no,Ocupación principal
+ocupacion,carroceros,Carroceros,no,Ocupación principal
+ocupacion,cazadores,Cazadores,no,Ocupación principal
+ocupacion,cereros,Cereros,no,Ocupación principal
+ocupacion,cesteros,Cesteros,no,Ocupación principal
+ocupacion,cigarreros,Cigarreros,no,Ocupación principal
+ocupacion,cobreros,Cobreros,no,Ocupación principal
+ocupacion,coheteros,Coheteros,no,Ocupación principal
+ocupacion,cocheros,Cocheros,no,Ocupación principal
+ocupacion,costureras,Costureras,no,Ocupación principal
+ocupacion,curtidores,Curtidores,no,Ocupación principal
+ocupacion,doradores,Doradores,no,Ocupación principal
+ocupacion,dulceros,Dulceros,no,Ocupación principal
+ocupacion,empuntadoras,Empuntadoras,no,Ocupación principal
+ocupacion,encuadernadores,Encuadernadores,no,Ocupación principal
+ocupacion,escultores,Escultores,no,Ocupación principal
+ocupacion,filarmonicos,Filarmonicos,no,Ocupación principal
+ocupacion,floristas,Floristas,no,Ocupación principal
+ocupacion,fosforeros,Fosforeros,no,Ocupación principal
+ocupacion,fotografos,Fotografos,no,Ocupación principal
+ocupacion,fundidores,Fundidores,no,Ocupación principal
+ocupacion,fusteros,Fusteros,no,Ocupación principal
+ocupacion,herradores,Herradores,no,Ocupación principal
+ocupacion,herreros,Herreros,no,Ocupación principal
+ocupacion,hojalateros,Hojalateros,no,Ocupación principal
+ocupacion,hormeros,Hormeros,no,Ocupación principal
+ocupacion,jaboneros,Jaboneros,no,Ocupación principal
+ocupacion,jarcieros,Jarcieros,no,Ocupación principal
+ocupacion,lavanderas,Lavanderas,no,Ocupación principal
+ocupacion,ladrilleros,Ladrilleros,no,Ocupación principal
+ocupacion,lenadores,Lenadores,no,Ocupación principal
+ocupacion,litografos,Litografos,no,Ocupación principal
+ocupacion,matanceros,Matanceros,no,Ocupación principal
+ocupacion,modistas,Modistas,no,Ocupación principal
+ocupacion,obreros_est_industriales,Obreros est industriales,no,Ocupación principal
+ocupacion,panaderos,Panaderos,no,Ocupación principal
+ocupacion,pasteleros,Pasteleros,no,Ocupación principal
+ocupacion,peluqueros,Peluqueros,no,Ocupación principal
+ocupacion,pintores_artistas,Pintores artistas,no,Ocupación principal
+ocupacion,pintores_decoradores,Pintores decoradores,no,Ocupación principal
+ocupacion,plateros,Plateros,no,Ocupación principal
+ocupacion,pureros,Pureros,no,Ocupación principal
+ocupacion,relojeros,Relojeros,no,Ocupación principal
+ocupacion,reboceros,Reboceros,no,Ocupación principal
+ocupacion,sastres,Sastres,no,Ocupación principal
+ocupacion,sombrereros,Sombrereros,no,Ocupación principal
+ocupacion,tablajeros,Tablajeros,no,Ocupación principal
+ocupacion,talabarteros,Talabarteros,no,Ocupación principal
+ocupacion,talladores_fibra,Talladores fibra,no,Ocupación principal
+ocupacion,tapiceros_colchoneros,Tapiceros colchoneros,no,Ocupación principal
+ocupacion,taquigrafos,Taquigrafos,no,Ocupación principal
+ocupacion,tejedores_algodon_lana,Tejedores algodon lana,no,Ocupación principal
+ocupacion,tejedores_palma,Tejedores palma,no,Ocupación principal
+ocupacion,telegrafistas,Telegrafistas,no,Ocupación principal
+ocupacion,tintoreros,Tintoreros,no,Ocupación principal
+ocupacion,tipografos,Tipografos,no,Ocupación principal
+ocupacion,toreros,Toreros,no,Ocupación principal
+ocupacion,torneros,Torneros,no,Ocupación principal
+ocupacion,veleros,Veleros,no,Ocupación principal
+ocupacion,vidrieros,Vidrieros,no,Ocupación principal
+ocupacion,zapateros,Zapateros,no,Ocupación principal
+ocupacion,adoberos,Adoberos,no,Ocupación principal
+ocupacion,aguadores,Aguadores,no,Ocupación principal
+ocupacion,cargadores,Cargadores,no,Ocupación principal
+ocupacion,criados,Criados,no,Ocupación principal
+ocupacion,empleados_particulares,Empleados particulares,no,Ocupación principal
+ocupacion,mesalinas,Mesalinas,no,Ocupación principal
+ocupacion,molenderas,Molenderas,no,Ocupación principal
+ocupacion,porteros,Porteros,no,Ocupación principal
+ocupacion,quehaceres_casa,Quehaceres casa,no,Ocupación principal
+ocupacion,sin_ocupacion,Sin ocupacion,no,Ocupación principal
+ocupacion,sin_ocupacion_menores,Sin ocupacion menores,no,Ocupación principal
+ocupacion,tortilleras,Tortilleras,no,Ocupación principal
+ocupacion,total_general,Total general,si,Ocupación principal
+ocupacion,jefes_oficiales_armada,Jefes oficiales armada,no,Ocupación principal
+ocupacion,jefes_patrones_embarcaciones,Jefes patrones embarcaciones,no,Ocupación principal
+ocupacion,tripulantes,Tripulantes,no,Ocupación principal
+ocupacion,buzos,Buzos,no,Ocupación principal
+ocupacion,acrobatas,Acrobatas,no,Ocupación principal
+ocupacion,cerveceros,Cerveceros,no,Ocupación principal
+ocupacion,dibujantes,Dibujantes,no,Ocupación principal
+ocupacion,grabadores,Grabadores,no,Ocupación principal
+ocupacion,pasamaneros,Pasamaneros,no,Ocupación principal
+ocupacion,pescadores,Pescadores,no,Ocupación principal
+ocupacion,veterinarios,Veterinarios,no,Ocupación principal
+ocupacion,calafateadores,Calafateadores,no,Ocupación principal
+ocupacion,actores,Actores,no,Ocupación principal
+ocupacion,armeros,Armeros,no,Ocupación principal
+ocupacion,lapidarios,Lapidarios,no,Ocupación principal
+ocupacion,toneleros,Toneleros,no,Ocupación principal
+ocupacion,yeseros,Yeseros,no,Ocupación principal
+ocupacion,se_ignora,Se ignora,no,Ocupación principal
+ocupacion,medicos_homeopatas,Medicos homeopatas,no,Ocupación principal
+ocupacion,anileros,Anileros,no,Ocupación principal
+ocupacion,bizcocheros,Bizcocheros,no,Ocupación principal
+ocupacion,ebanistas,Ebanistas,no,Ocupación principal
+ocupacion,escritores,Escritores,no,Ocupación principal
+ocupacion,latoneros,Latoneros,no,Ocupación principal
+ocupacion,plomeros,Plomeros,no,Ocupación principal
+ocupacion,salineros,Salineros,no,Ocupación principal
+ocupacion,billeteros,Billeteros,no,Ocupación principal
+ocupacion,x_51_6,X 51 6,no,Ocupación principal
+ocupacion,x_52_10,X 52 10,no,Ocupación principal
+ocupacion,x_56_6,X 56 6,no,Ocupación principal
+ocupacion,x_56_9,X 56 9,no,Ocupación principal
+ocupacion,x_57_1,X 57 1,no,Ocupación principal
+ocupacion,x_57_2,X 57 2,no,Ocupación principal
+ocupacion,x_57_3,X 57 3,no,Ocupación principal
+ocupacion,x_64_2,X 64 2,no,Ocupación principal
+ocupacion,x_64_11,X 64 11,no,Ocupación principal
+ocupacion,marinos_armada,Marinos armada,no,Ocupación principal
+ocupacion,aparadores_calzado,Aparadores calzado,no,Ocupación principal
+ocupacion,x_30_13,X 30 13,no,Ocupación principal
+ocupacion,aceiteros,Aceiteros,no,Ocupación principal
+ocupacion,galoneros,Galoneros,no,Ocupación principal
+ocupacion,guanteros,Guanteros,no,Ocupación principal
+ocupacion,ensayadores,Ensayadores,no,Ocupación principal
+ocupacion,x_102_9,X 102 9,no,Ocupación principal
+ocupacion,x_102_e1,X 102 e1,no,Ocupación principal
+ocupacion,x_52_12,X 52 12,no,Ocupación principal
+ocupacion,x_52_13,X 52 13,no,Ocupación principal
+ocupacion,tejedores_fibra,Tejedores fibra,no,Ocupación principal
+ocupacion,x_48_7,X 48 7,no,Ocupación principal
+ocupacion,x_42_5,X 42 5,no,Ocupación principal
+profesores,profesores,Profesores,no,"Profesores, estudiantes y escolares"
+profesores,estudiantes,Estudiantes,no,"Profesores, estudiantes y escolares"
+profesores,escolares,Escolares,no,"Profesores, estudiantes y escolares"
+habitaciones,casas_1_piso,Casas 1 piso,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,casas_2_pisos,Casas 2 pisos,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,casas_3_pisos,Casas 3 pisos,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,chozas_jacales,Chozas jacales,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,habitaciones_total,Habitaciones total,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,viviendas,Viviendas,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,piezas_accesorias,Piezas accesorias,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,departamentos_total,Departamentos total,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,fam_casas_1,Fam casas 1,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,fam_casas_2,Fam casas 2,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,fam_accesorias_1,Fam accesorias 1,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,fam_accesorias_2,Fam accesorias 2,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,fam_jacales_1,Fam jacales 1,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,fam_jacales_2,Fam jacales 2,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,casas_construccion,Casas construccion,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,hoteles,Hoteles,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,hoteles_pers,Hoteles pers,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,posadas,Posadas,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,posadas_pers,Posadas pers,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,mesones,Mesones,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,mesones_pers,Mesones pers,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,casas_huespedes,Casas huespedes,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,casas_huespedes_pers,Casas huespedes pers,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,hospitales,Hospitales,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,hospitales_pers,Hospitales pers,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,casas_asilo,Casas asilo,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,casas_asilo_pers,Casas asilo pers,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,colegios_internos,Colegios internos,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,colegios_internos_pers,Colegios internos pers,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,prisiones,Prisiones,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,prisiones_pers,Prisiones pers,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,cuarteles,Cuarteles,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,cuarteles_pers,Cuarteles pers,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,templos_cat_catedrales,Templos cat catedrales,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,templos_cat_parroquias,Templos cat parroquias,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,templos_cat_iglesias,Templos cat iglesias,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,templos_cat_capillas,Templos cat capillas,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,templos_cat_oratorios,Templos cat oratorios,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,templos_cat_en_construccion,Templos cat en construccion,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,templos_cat_total,Templos cat total,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,templos_prot_templos,Templos prot templos,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,templos_prot_total,Templos prot total,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,casas_4_pisos,Casas 4 pisos,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,templos_cat_sin_culto,Templos cat sin culto,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,casas_5_pisos,Casas 5 pisos,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,hospicios,Hospicios,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,hospicios_pers,Hospicios pers,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,penitenciarias,Penitenciarias,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,penitenciarias_pers,Penitenciarias pers,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,casas_correccionales,Casas correccionales,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,casas_correccionales_pers,Casas correccionales pers,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,est_militares,Est militares,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,est_militares_pers,Est militares pers,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,buques,Buques,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,buques_pers,Buques pers,no,"Habitaciones (casas, jacales, templos…)"
+habitaciones,templos_prot_catedrales,Templos prot catedrales,no,"Habitaciones (casas, jacales, templos…)"

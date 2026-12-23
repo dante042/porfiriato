@@ -1,0 +1,34 @@
+Package: porfiriato
+Type: Package
+Title: Mexican Census of 1900 and Historical Cartography
+Version: 0.2.3.9000
+Authors@R: person("Dante Gerardo", "Sánchez", role = c("aut", "cre"), email = "dante042@gmail.com")
+Description: Explore municipal tables from the Mexican census of October 28,
+    1900, published by the Direccion General de Estadistica. Retrieve counts
+    by category and sex in long or wide form, link them to geographic
+    coordinates, and map historical states and districts. Includes six
+    offline spatial layers in a 'GeoPackage' file, with a documented
+    reconstruction of the Lacandon region in Chiapas. The tables cover
+    29 entities, with partial coverage of Oaxaca and no data for Tlaxcala.
+    Also includes industrial tables transcribed from printed sources of
+    1880-1912: textile factories (1879, 1911), licensed businesses of the
+    Federal District (1888), electric lighting (1900) and registered company
+    capital (1886-1910).
+    The documentation and historical category labels are in Spanish.
+Language: es
+License: CC BY 4.0
+URL: https://dante042.github.io/porfiriato/, https://github.com/dante042/porfiriato
+BugReports: https://github.com/dante042/porfiriato/issues
+Encoding: UTF-8
+LazyData: true
+LazyDataCompression: xz
+Depends: R (>= 4.1)
+Suggests:
+    knitr,
+    rmarkdown,
+    sf,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+RoxygenNote: 7.3.3
+Roxygen: list(markdown = TRUE)
