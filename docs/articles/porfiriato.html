@@ -88,8 +88,22 @@ Mexicana de 1900
 <img class="logo" src="logo.png" alt="Logotipo de porfiriato: hexágono «Atlas del Porfiriato, Censo de 1900»"></header><p>Esta guía explica cómo están organizados los datos y cómo se usan las
 funciones del paquete. Para ver mapas y lecturas temáticas del censo,
 consulte el <strong>Atlas del Porfiriato</strong>.</p>
+<div class="section level3">
+<h3 id="instalación">Instalación<a class="anchor" aria-label="anchor" href="#instalaci%C3%B3n"></a>
+</h3>
+<p>Hay dos vías. La versión estable se instala desde CRAN; la de
+desarrollo, con los cambios más recientes, desde GitHub.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Versión estable (CRAN)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"porfiriato"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Versión de desarrollo (GitHub)</span></span>
+<span><span class="co"># install.packages("remotes")</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"dante042/porfiriato"</span><span class="op">)</span></span></code></pre></div>
+<p>Después se carga como cualquier paquete:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">porfiriato</span><span class="op">)</span></span></code></pre></div>
+</div>
 <div class="section level3">
 <h3 id="contenido">Contenido<a class="anchor" aria-label="anchor" href="#contenido"></a>
 </h3>
@@ -150,7 +164,7 @@ impresa</td>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/temas.html">temas</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] "edades"           "estado_civil"     "instruccion"      "idioma"          </span></span>
 <span><span class="co">#&gt;  [5] "cultos"           "lugar_nacimiento" "nacionalidad"     "residencia"      </span></span>
@@ -163,7 +177,7 @@ impresa</td>
 en el impreso: una municipalidad, una agencia municipal o, en el
 Distrito Federal, la Ciudad de México. La columna <code>id</code> une
 todas las tablas y tiene la forma <code>tomo:tabla:fila</code>.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">municipios</span><span class="op">)</span></span>
 <span><span class="co">#&gt; 'data.frame':    1876 obs. of  16 variables:</span></span>
 <span><span class="co">#&gt;  $ id                : chr  "ags-I:t0:f1" "ags-I:t0:f2" "ags-I:t0:f4" "ags-I:t0:f5" ...</span></span>
@@ -211,7 +225,7 @@ asentamiento en 1900.</p>
 <h3 id="las-tablas-temáticas">Las tablas temáticas<a class="anchor" aria-label="anchor" href="#las-tablas-tem%C3%A1ticas"></a>
 </h3>
 <p>Los doce temas tienen las mismas cinco columnas.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">instruccion</span><span class="op">)</span></span>
 <span><span class="co">#&gt;            id   categoria    sexo valor confianza</span></span>
 <span><span class="co">#&gt; 1 ags-I:t0:f1 lee_escribe hombres  6935      alta</span></span>
@@ -266,7 +280,7 @@ Algunos cuadros solo traen el total y no tienen filas para
 coincide con la población de la unidad. La confianza <code>media</code>
 indica que el enlace se hizo por el nombre y la posición en el cuadro,
 sin un total que lo confirme.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">instruccion</span><span class="op">$</span><span class="va">confianza</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  alta media  baja </span></span>
@@ -277,7 +291,7 @@ sin un total que lo confirme.</p>
 </h3>
 <p>El <code>diccionario</code> traduce los códigos a las etiquetas del
 impreso.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">diccionario</span>, <span class="va">tema</span> <span class="op">==</span> <span class="st">"instruccion"</span>, select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">categoria</span>, <span class="va">etiqueta</span>, <span class="va">es_total</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         categoria       etiqueta es_total</span></span>
 <span><span class="co">#&gt; 39    lee_escribe    Lee escribe       no</span></span>
@@ -286,7 +300,7 @@ impreso.</p>
 <span><span class="co">#&gt; 42 no_lee_menores No lee menores       no</span></span>
 <span><span class="co">#&gt; 43      se_ignora      Se ignora       no</span></span>
 <span><span class="co">#&gt; 44          total          Total       si</span></span></code></pre></div>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">diccionario</span>, <span class="va">tema</span> <span class="op">==</span> <span class="st">"ocupacion"</span> <span class="op">&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"zapat"</span>, <span class="va">etiqueta</span>, ignore.case <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>       select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">categoria</span>, <span class="va">etiqueta</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     categoria  etiqueta</span></span>
@@ -308,7 +322,7 @@ medida: <code>d</code> para días, <code>m</code> para meses y
 <p><code><a href="../reference/censo_largo.html">censo_largo()</a></code> devuelve el tema y le añade las columnas
 de <code>municipios</code>. Con <code>geografia = FALSE</code> devuelve
 solo las cinco columnas del tema.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">zapateros</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/censo_largo.html">censo_largo</a></span><span class="op">(</span><span class="st">"ocupacion"</span><span class="op">)</span>,</span>
 <span>  <span class="va">categoria</span> <span class="op">==</span> <span class="st">"zapateros"</span> <span class="op">&amp;</span> <span class="va">sexo</span> <span class="op">==</span> <span class="st">"total"</span>,</span>
@@ -372,7 +386,7 @@ propia columna. Las unidades sin dato para una categoría quedan como
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ins</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/censo_ancho.html">censo_ancho</a></span><span class="op">(</span><span class="st">"instruccion"</span>, sexo <span class="op">=</span> <span class="st">"total"</span>, solo_confianza_alta <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">ins</span><span class="op">$</span><span class="va">tasa_lee_escribe</span> <span class="op">&lt;-</span> <span class="fl">100</span> <span class="op">*</span> <span class="va">ins</span><span class="op">$</span><span class="va">lee_escribe</span> <span class="op">/</span> <span class="va">ins</span><span class="op">$</span><span class="va">poblacion_t</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">ins</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"entidad"</span>, <span class="st">"municipio"</span>, <span class="st">"lee_escribe"</span>, <span class="st">"poblacion_t"</span>, <span class="st">"tasa_lee_escribe"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
@@ -391,7 +405,7 @@ incluidos.</p>
 </h3>
 <p>Para unir dos temas, elija primero una sola fila por unidad en cada
 uno (una categoría y un sexo) y después únalos por <code>id</code>.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">catolicos</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">cultos</span>, <span class="va">categoria</span> <span class="op">==</span> <span class="st">"catolicos"</span> <span class="op">&amp;</span> <span class="va">sexo</span> <span class="op">==</span> <span class="st">"total"</span>,</span>
 <span>                    select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">id</span>, <span class="va">valor</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">catolicos</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"catolicos"</span></span>
@@ -424,7 +438,7 @@ temas. Para conservar todas las unidades de <code>municipios</code>, use
 </h3>
 <p>Las unidades se agregan con <code><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate()</a></code> o con cualquier
 otra herramienta de agrupación.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lee</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="fu"><a href="../reference/censo_largo.html">censo_largo</a></span><span class="op">(</span><span class="st">"instruccion"</span><span class="op">)</span>,</span>
 <span>              <span class="va">categoria</span> <span class="op">==</span> <span class="st">"lee_escribe"</span> <span class="op">&amp;</span> <span class="va">sexo</span> <span class="op">==</span> <span class="st">"total"</span> <span class="op">&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">valor</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">por_distrito</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="va">valor</span>, <span class="va">poblacion_t</span><span class="op">)</span> <span class="op">~</span> <span class="va">entidad</span> <span class="op">+</span> <span class="va">distrito</span>,</span>
@@ -449,7 +463,7 @@ equivale a una unidad con cero.</p>
 <p>No todas las unidades tienen todos los temas. Esta tabla cuenta, para
 cada tema, cuántas unidades de <code>municipios</code> tienen al menos
 una fila.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cobertura</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="fu"><a href="../reference/temas.html">temas</a></span><span class="op">(</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">t</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="fu"><a href="../reference/censo_largo.html">censo_largo</a></span><span class="op">(</span><span class="va">t</span>, geografia <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">$</span><span class="va">id</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span>, <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
@@ -474,7 +488,7 @@ paquete solo incluye los nueve distritos del tomo III, que reúnen
 alrededor del 17 % de su población. <strong>Tlaxcala</strong> no está
 incluida.</p>
 </div>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">municipios</span><span class="op">$</span><span class="va">entidad</span> <span class="op">==</span> <span class="st">"Oaxaca"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 249</span></span>
 <span><span class="st">"Tlaxcala"</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">municipios</span><span class="op">$</span><span class="va">entidad</span></span>
@@ -485,7 +499,7 @@ incluida.</p>
 </h3>
 <p>El archivo GeoPackage se puede abrir en QGIS o leer con
 <strong>sf</strong>. Las seis capas están en WGS 84 (EPSG:4326).</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">archivo</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"gis"</span>, <span class="st">"porfiriato.gpkg"</span>, package <span class="op">=</span> <span class="st">"porfiriato"</span><span class="op">)</span></span>
 <span><span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_layers.html" class="external-link">st_layers</a></span><span class="op">(</span><span class="va">archivo</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Driver: GPKG </span></span>
@@ -500,7 +514,7 @@ incluida.</p>
 <p>La capa <code>censo_1900</code> contiene los puntos de
 <code>municipios</code> y usa la misma clave <code>id</code>, así que se
 puede unir con cualquier tema.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">puntos</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_read.html" class="external-link">st_read</a></span><span class="op">(</span><span class="va">archivo</span>, layer <span class="op">=</span> <span class="st">"censo_1900"</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">estados</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_read.html" class="external-link">st_read</a></span><span class="op">(</span><span class="va">archivo</span>, layer <span class="op">=</span> <span class="st">"estados_1885"</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">puntos</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge</a></span><span class="op">(</span><span class="va">puntos</span>, <span class="va">lee</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"valor"</span><span class="op">)</span><span class="op">]</span>, by <span class="op">=</span> <span class="st">"id"</span><span class="op">)</span></span>
@@ -527,7 +541,7 @@ debe sumarse otra vez.</p>
 <p>Las cifras reproducen el impreso, incluidas sus erratas. Las erratas
 encontradas durante la transcripción están documentadas en un archivo
 del paquete, y las fuentes de los datos, en otro.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/file.show.html" class="external-link">file.show</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"ERRATAS.md"</span>, package <span class="op">=</span> <span class="st">"porfiriato"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/file.show.html" class="external-link">file.show</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"SOURCES.md"</span>, package <span class="op">=</span> <span class="st">"porfiriato"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"porfiriato"</span><span class="op">)</span></span></code></pre></div>

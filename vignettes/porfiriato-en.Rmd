@@ -39,6 +39,22 @@ The package keeps the census's own vocabulary: table names, column
 names and category codes are in Spanish. This guide translates them
 where they first appear.
 
+## Installation
+
+There are two ways. The stable release installs from CRAN; the development
+version, with the latest changes, installs from GitHub.
+
+```{r, eval = FALSE}
+# Stable release (CRAN)
+install.packages("porfiriato")
+
+# Development version (GitHub)
+# install.packages("remotes")
+remotes::install_github("dante042/porfiriato")
+```
+
+Then load it like any other package:
+
 ```{r}
 library(porfiriato)
 ```

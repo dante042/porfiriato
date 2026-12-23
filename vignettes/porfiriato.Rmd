@@ -35,6 +35,22 @@ Esta guía explica cómo están organizados los datos y cómo se usan las
 funciones del paquete. Para ver mapas y lecturas temáticas del censo,
 consulte el **Atlas del Porfiriato**.
 
+## Instalación
+
+Hay dos vías. La versión estable se instala desde CRAN; la de desarrollo,
+con los cambios más recientes, desde GitHub.
+
+```{r, eval = FALSE}
+# Versión estable (CRAN)
+install.packages("porfiriato")
+
+# Versión de desarrollo (GitHub)
+# install.packages("remotes")
+remotes::install_github("dante042/porfiriato")
+```
+
+Después se carga como cualquier paquete:
+
 ```{r}
 library(porfiriato)
 ```

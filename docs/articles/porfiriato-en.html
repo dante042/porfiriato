@@ -91,8 +91,22 @@ the <strong>Atlas del Porfiriato</strong>.</p>
 <p>The package keeps the census’s own vocabulary: table names, column
 names and category codes are in Spanish. This guide translates them
 where they first appear.</p>
+<div class="section level3">
+<h3 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+</h3>
+<p>There are two ways. The stable release installs from CRAN; the
+development version, with the latest changes, installs from GitHub.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Stable release (CRAN)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"porfiriato"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Development version (GitHub)</span></span>
+<span><span class="co"># install.packages("remotes")</span></span>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"dante042/porfiriato"</span><span class="op">)</span></span></code></pre></div>
+<p>Then load it like any other package:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">porfiriato</span><span class="op">)</span></span></code></pre></div>
+</div>
 <div class="section level3">
 <h3 id="contents">Contents<a class="anchor" aria-label="anchor" href="#contents"></a>
 </h3>
@@ -151,7 +165,7 @@ label</td>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/temas.html">temas</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1] "edades"           "estado_civil"     "instruccion"      "idioma"          </span></span>
 <span><span class="co">#&gt;  [5] "cultos"           "lugar_nacimiento" "nacionalidad"     "residencia"      </span></span>
@@ -173,7 +187,7 @@ printed census: a municipality (<em>municipalidad</em>), a municipal
 agency (<em>agencia municipal</em>) or, in the Federal District, Mexico
 City. The <code>id</code> column links every table and has the form
 <code>volume:table:row</code>.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">municipios</span><span class="op">)</span></span>
 <span><span class="co">#&gt; 'data.frame':    1876 obs. of  16 variables:</span></span>
 <span><span class="co">#&gt;  $ id                : chr  "ags-I:t0:f1" "ags-I:t0:f2" "ags-I:t0:f4" "ags-I:t0:f5" ...</span></span>
@@ -223,7 +237,7 @@ municipal seat. It approximates the altitude of the settlement in
 <h3 id="the-topic-tables">The topic tables<a class="anchor" aria-label="anchor" href="#the-topic-tables"></a>
 </h3>
 <p>All twelve topics share the same five columns.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">instruccion</span><span class="op">)</span></span>
 <span><span class="co">#&gt;            id   categoria    sexo valor confianza</span></span>
 <span><span class="co">#&gt; 1 ags-I:t0:f1 lee_escribe hombres  6935      alta</span></span>
@@ -276,7 +290,7 @@ print only the total and have no rows for <code>hombres</code> or
 <p><code>alta</code> means that a total in the table matches the unit’s
 population. <code>media</code> means the link was made by name and
 position in the table, without a total to confirm it.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">instruccion</span><span class="op">$</span><span class="va">confianza</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;  alta media  baja </span></span>
@@ -287,7 +301,7 @@ position in the table, without a total to confirm it.</p>
 </h3>
 <p><code>diccionario</code> translates codes into the labels of the
 printed tables.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">diccionario</span>, <span class="va">tema</span> <span class="op">==</span> <span class="st">"instruccion"</span>, select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">categoria</span>, <span class="va">etiqueta</span>, <span class="va">es_total</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;         categoria       etiqueta es_total</span></span>
 <span><span class="co">#&gt; 39    lee_escribe    Lee escribe       no</span></span>
@@ -301,7 +315,7 @@ read and write, <code>solo_lee</code> those who can only read, and
 <code>no_lee_12</code> and <code>no_lee_menores</code> those who cannot
 read (aged 12 and over, and younger children). <code>se_ignora</code>
 means “unknown”.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">diccionario</span>, <span class="va">tema</span> <span class="op">==</span> <span class="st">"ocupacion"</span> <span class="op">&amp;</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"zapat"</span>, <span class="va">etiqueta</span>, ignore.case <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>       select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">categoria</span>, <span class="va">etiqueta</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     categoria  etiqueta</span></span>
@@ -324,7 +338,7 @@ to 10 years”.</p>
 <code>municipios</code> columns added. With
 <code>geografia = FALSE</code> it returns only the five topic
 columns.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">shoemakers</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/censo_largo.html">censo_largo</a></span><span class="op">(</span><span class="st">"ocupacion"</span><span class="op">)</span>,</span>
 <span>  <span class="va">categoria</span> <span class="op">==</span> <span class="st">"zapateros"</span> <span class="op">&amp;</span> <span class="va">sexo</span> <span class="op">==</span> <span class="st">"total"</span>,</span>
@@ -387,7 +401,7 @@ its own column. Units without a value for a category get
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/censo_ancho.html">censo_ancho</a></span><span class="op">(</span><span class="st">"instruccion"</span>, sexo <span class="op">=</span> <span class="st">"total"</span>, solo_confianza_alta <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">lit</span><span class="op">$</span><span class="va">literacy_rate</span> <span class="op">&lt;-</span> <span class="fl">100</span> <span class="op">*</span> <span class="va">lit</span><span class="op">$</span><span class="va">lee_escribe</span> <span class="op">/</span> <span class="va">lit</span><span class="op">$</span><span class="va">poblacion_t</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">lit</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"entidad"</span>, <span class="st">"municipio"</span>, <span class="st">"lee_escribe"</span>, <span class="st">"poblacion_t"</span>, <span class="st">"literacy_rate"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
@@ -406,7 +420,7 @@ included.</p>
 </h3>
 <p>To join two topics, first keep a single row per unit in each (one
 category and one sex), then merge them on <code>id</code>.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">catholics</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">cultos</span>, <span class="va">categoria</span> <span class="op">==</span> <span class="st">"catolicos"</span> <span class="op">&amp;</span> <span class="va">sexo</span> <span class="op">==</span> <span class="st">"total"</span>,</span>
 <span>                    select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">id</span>, <span class="va">valor</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">catholics</span><span class="op">)</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="st">"catholics"</span></span>
@@ -439,7 +453,7 @@ keep every unit in <code>municipios</code>, use
 </h3>
 <p>Units can be aggregated with <code><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate()</a></code> or any other
 grouping tool.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">reads</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="fu"><a href="../reference/censo_largo.html">censo_largo</a></span><span class="op">(</span><span class="st">"instruccion"</span><span class="op">)</span>,</span>
 <span>                <span class="va">categoria</span> <span class="op">==</span> <span class="st">"lee_escribe"</span> <span class="op">&amp;</span> <span class="va">sexo</span> <span class="op">==</span> <span class="st">"total"</span> <span class="op">&amp;</span> <span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">valor</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">by_district</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="va">valor</span>, <span class="va">poblacion_t</span><span class="op">)</span> <span class="op">~</span> <span class="va">entidad</span> <span class="op">+</span> <span class="va">distrito</span>,</span>
@@ -463,7 +477,7 @@ is not the same as a unit with zero.</p>
 </h3>
 <p>Not every unit has every topic. This table counts, for each topic,
 how many units in <code>municipios</code> have at least one row.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">coverage</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="fu"><a href="../reference/temas.html">temas</a></span><span class="op">(</span><span class="op">)</span>, <span class="kw">function</span><span class="op">(</span><span class="va">t</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="fu"><a href="../reference/censo_largo.html">censo_largo</a></span><span class="op">(</span><span class="va">t</span>, geografia <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">$</span><span class="va">id</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span>, <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">integer</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
@@ -487,7 +501,7 @@ how many units in <code>municipios</code> have at least one row.</p>
 includes only the nine districts in volume III, about 17 % of the
 state’s population. <strong>Tlaxcala</strong> is not included.</p>
 </div>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">municipios</span><span class="op">$</span><span class="va">entidad</span> <span class="op">==</span> <span class="st">"Oaxaca"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 249</span></span>
 <span><span class="st">"Tlaxcala"</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">municipios</span><span class="op">$</span><span class="va">entidad</span></span>
@@ -498,7 +512,7 @@ state’s population. <strong>Tlaxcala</strong> is not included.</p>
 </h3>
 <p>The GeoPackage file opens in QGIS or can be read with
 <strong>sf</strong>. All six layers use WGS 84 (EPSG:4326).</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"gis"</span>, <span class="st">"porfiriato.gpkg"</span>, package <span class="op">=</span> <span class="st">"porfiriato"</span><span class="op">)</span></span>
 <span><span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_layers.html" class="external-link">st_layers</a></span><span class="op">(</span><span class="va">file</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Driver: GPKG </span></span>
@@ -513,7 +527,7 @@ state’s population. <strong>Tlaxcala</strong> is not included.</p>
 <p>The <code>censo_1900</code> layer holds the points of
 <code>municipios</code> and uses the same <code>id</code> key, so it can
 be joined to any topic.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">points</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_read.html" class="external-link">st_read</a></span><span class="op">(</span><span class="va">file</span>, layer <span class="op">=</span> <span class="st">"censo_1900"</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">states</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_read.html" class="external-link">st_read</a></span><span class="op">(</span><span class="va">file</span>, layer <span class="op">=</span> <span class="st">"estados_1885"</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="va">points</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/merge.html" class="external-link">merge</a></span><span class="op">(</span><span class="va">points</span>, <span class="va">reads</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"id"</span>, <span class="st">"valor"</span><span class="op">)</span><span class="op">]</span>, by <span class="op">=</span> <span class="st">"id"</span><span class="op">)</span></span>
@@ -540,7 +554,7 @@ geometries, so do not add it again.</p>
 <p>The figures reproduce the printed census, errors included. The errata
 found during transcription are documented in one file of the package,
 and the data sources in another.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/file.show.html" class="external-link">file.show</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"ERRATAS.md"</span>, package <span class="op">=</span> <span class="st">"porfiriato"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/file.show.html" class="external-link">file.show</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"SOURCES.md"</span>, package <span class="op">=</span> <span class="st">"porfiriato"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"porfiriato"</span><span class="op">)</span></span></code></pre></div>
