@@ -19,11 +19,26 @@ img.logo { width: 130px; }
 .cabecera .fuente { color: #5d5852; margin: 0 0 .9rem; }
 .cabecera img.logo { float: right; margin: 0 0 .8rem 1.5rem; }
 
-/* Selector de idioma ES | EN en la barra */
-#navbar a.nav-link[href$="porfiriato.html"][aria-label="Español"],
-#navbar a.nav-link[href$="porfiriato-en.html"][aria-label="English"] {
-  font-weight: 600; letter-spacing: .04em; padding: .25rem .6rem; margin: 0 .1rem;
-  border: 1px solid #a34831; border-radius: 999px; color: #a34831;
+/* Selector de idioma: un control segmentado «Español | English» (lo inserta extra.js) */
+.idiomas {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 3px; margin: 0 .75rem 0 .25rem;
+  background: #fff; border: 1px solid #e4dccb; border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(47, 43, 39, .06);
 }
-#navbar a.nav-link[aria-label="Español"] { margin-left: .5rem; }
-#navbar a.nav-link.idioma-activo { background: #a34831; color: #fff !important; }
+.idiomas a {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .22rem .8rem; border-radius: 999px;
+  font-size: .82rem; font-weight: 500; letter-spacing: .01em; line-height: 1.4;
+  color: #5d5852; text-decoration: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+.idiomas a:hover { color: #a34831; background: #f9f3e3; }
+.idiomas a[aria-current="true"] {
+  background: #a34831; color: #fff; font-weight: 600;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .12);
+}
+.idiomas a[aria-current="true"]:hover { background: #7f3624; color: #fff; }
+.idiomas .sigla { font-size: .68rem; font-weight: 700; letter-spacing: .06em; opacity: .7; }
+.idiomas a[aria-current="true"] .sigla { opacity: .85; }
+@media (max-width: 991.98px) { .idiomas { margin: .5rem 0; } }

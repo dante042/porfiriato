@@ -292,6 +292,25 @@ file.show(system.file("SOURCES.md", package = "porfiriato"))
 citation("porfiriato")
 ```
 
+## Cómo citar
+
+Si usa el paquete en un trabajo, cítelo así:
+
+```{r, echo = FALSE, results = "asis"}
+cat("> ", format(citation("porfiriato"), style = "text"), "\n", sep = "")
+```
+
+En BibTeX:
+
+```{r, echo = FALSE, comment = ""}
+toBibtex(citation("porfiriato"))
+```
+
+Las cifras provienen del censo impreso; conviene citar también la fuente original:
+Dirección General de Estadística, *Censo General de la República Mexicana
+verificado el 28 de octubre de 1900*, tomos por entidad digitalizados por INEGI. Las fuentes de las
+tablas industriales están en la ayuda de cada tabla y en `SOURCES.md`.
+
 <footer class="pie">
 <p>porfiriato `r version` · Dante Gerardo Sánchez · CC BY 4.0</p>
 <p><a href="porfiriato-en.html" hreflang="en">Read this guide in English</a></p>

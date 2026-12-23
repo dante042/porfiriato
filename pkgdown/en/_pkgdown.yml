@@ -1,0 +1,40 @@
+# English site (built into docs/en by pkgdown/construir.R).
+url: https://dante042.github.io/porfiriato/en/
+lang: en
+home:
+  title: "porfiriato: Mexican Census of 1900 and Historical Cartography"
+  description: "Municipal tables from the 1900 Mexican census, historical maps and industry in the Porfiriato, in R."
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#a34831"
+    link-color: "#a34831"
+    navbar-bg: "#f9f3e3"
+navbar:
+  structure:
+    left: [intro, reference, news, cita]
+    right: [search, github]
+  components:
+    intro:
+      text: User guide
+      href: articles/porfiriato.html
+    reference:
+      text: Functions and tables
+      href: reference/index.html
+    news:
+      text: Changelog
+      href: news/index.html
+    cita:
+      text: How to cite
+      href: authors.html#citation
+reference:
+- title: Functions
+  contents: [temas, censo_ancho, censo_largo]
+- title: Geography and dictionary
+  contents: [municipios, diccionario, temas_censo, cartografia]
+- title: 1900 census topics
+  contents: [cultos, defectos_fisicos, edades, estado_civil, habitaciones, idioma,
+    instruccion, lugar_nacimiento, nacionalidad, ocupacion, profesores, residencia]
+- title: Industry, 1879–1912
+  contents: [industria, fabricas_1879, industria_df_1879, textiles_1911, negocios_df_1888,
+    aperturas_df_1889, plantas_1900, alumbrado_1900, capital_sociedades]

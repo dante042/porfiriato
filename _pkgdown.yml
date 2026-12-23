@@ -1,5 +1,10 @@
+# Sitio en español. El sitio en inglés usa pkgdown/en/_pkgdown.yml.
+# Construir los dos con: Rscript pkgdown/construir.R
 url: https://dante042.github.io/porfiriato/
 lang: es
+home:
+  title: "porfiriato: Censo de México de 1900 y cartografía histórica"
+  description: "Tablas municipales del Censo General de la República Mexicana de 1900, cartografía histórica e industria del Porfiriato, en R."
 template:
   bootstrap: 5
   bslib:
@@ -8,27 +13,21 @@ template:
     navbar-bg: "#f9f3e3"
 navbar:
   structure:
-    left: [intro, reference, articles, news]
-    right: [es, en, search, github]
+    left: [intro, reference, news, cita]
+    right: [search, github]
   components:
-    es:
-      text: ES
-      href: articles/porfiriato.html
-      aria-label: Español
-    en:
-      text: EN
-      href: articles/porfiriato-en.html
-      aria-label: English
     intro:
       text: Guía de uso
       href: articles/porfiriato.html
-    articles:
-      text: Viñetas
-      menu:
-      - text: Guía de uso (español)
-        href: articles/porfiriato.html
-      - text: User guide (English)
-        href: articles/porfiriato-en.html
+    reference:
+      text: Funciones y tablas
+      href: reference/index.html
+    news:
+      text: Novedades
+      href: news/index.html
+    cita:
+      text: Cómo citar
+      href: authors.html#citation
 reference:
 - title: Funciones
   contents: [temas, censo_ancho, censo_largo]

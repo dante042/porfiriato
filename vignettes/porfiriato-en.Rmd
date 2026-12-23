@@ -303,6 +303,25 @@ file.show(system.file("SOURCES.md", package = "porfiriato"))
 citation("porfiriato")
 ```
 
+## How to cite
+
+If you use the package in your work, please cite it as:
+
+```{r, echo = FALSE, results = "asis"}
+cat("> ", format(citation("porfiriato"), style = "text"), "\n", sep = "")
+```
+
+As BibTeX:
+
+```{r, echo = FALSE, comment = ""}
+toBibtex(citation("porfiriato"))
+```
+
+The figures come from the printed census, so please cite the original source too:
+Dirección General de Estadística, *Censo General de la República Mexicana
+verificado el 28 de octubre de 1900*, state volumes digitised by INEGI. The sources of the
+industrial tables are in each table's help page and in `SOURCES.md`.
+
 <footer class="pie">
 <p>porfiriato `r version` · Dante Gerardo Sánchez · CC BY 4.0</p>
 <p><a href="porfiriato.html" hreflang="es">Leer esta guía en español</a></p>

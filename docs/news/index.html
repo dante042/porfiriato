@@ -16,16 +16,10 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/porfiriato.html">Guía de uso</a></li>
-<li class="nav-item"><a class="nav-link" href="../reference/index.html">Índice</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-vi-etas" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Viñetas</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-vi-etas"><li><a class="dropdown-item" href="../articles/porfiriato.html">Guía de uso (español)</a></li>
-    <li><a class="dropdown-item" href="../articles/porfiriato-en.html">User guide (English)</a></li>
-  </ul></li>
-<li class="active nav-item"><a class="nav-link" href="../news/index.html">Registro de cambios</a></li>
-      </ul><ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="../articles/porfiriato.html" aria-label="Español">ES</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/porfiriato-en.html" aria-label="English">EN</a></li>
-<li class="nav-item"><form class="form-inline" role="search">
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Funciones y tablas</a></li>
+<li class="active nav-item"><a class="nav-link" href="../news/index.html">Novedades</a></li>
+<li class="nav-item"><a class="nav-link" href="../authors.html#citation">Cómo citar</a></li>
+      </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Buscar" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/dante042/porfiriato/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
@@ -41,12 +35,13 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.3.9000" id="porfiriato-0239000-en-desarrollo">porfiriato 0.2.3.9000 (en desarrollo)<a class="anchor" aria-label="anchor" href="#porfiriato-0239000-en-desarrollo"></a></h2>
-<ul><li>Nuevas tablas industriales (<code><a href="../reference/industria.html">?industria</a></code>): <code>fabricas_1879</code> (99 fábricas textiles, Busto 1880), <code>industria_df_1879</code>, <code>textiles_1911</code> (Boletín DGE 1912, por estado), <code>negocios_df_1888</code> (4,927 negocios con patente del DF, Directorio 1890) y <code>aperturas_df_1889</code>, <code>alumbrado_1900</code> y <code>plantas_1900</code> (Arizpe 1900), y <code>capital_sociedades</code> (1886-1910). Las que tienen <code>id</code> se unen con <code>municipios</code> y los temas del censo. Erratas en <code>inst/ERRATAS_INDUSTRIA.md</code>.</li>
+<ul><li>Sitio de documentación en español y en inglés, con un apartado «Cómo citar».</li>
+<li>Nuevas tablas industriales (<code><a href="../reference/industria.html">?industria</a></code>): <code>fabricas_1879</code> (99 fábricas textiles, Busto 1880), <code>industria_df_1879</code>, <code>textiles_1911</code> (Boletín DGE 1912, por estado), <code>negocios_df_1888</code> (4,927 negocios con patente del DF, Directorio 1890) y <code>aperturas_df_1889</code>, <code>alumbrado_1900</code> y <code>plantas_1900</code> (Arizpe 1900), y <code>capital_sociedades</code> (1886-1910). Las que tienen <code>id</code> se unen con <code>municipios</code> y los temas del censo. Erratas en <code>inst/ERRATAS_INDUSTRIA.md</code>.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.3" id="porfiriato-023">porfiriato 0.2.3<a class="anchor" aria-label="anchor" href="#porfiriato-023"></a></h2>
 <ul><li>Logotipo del paquete (<code>man/figures/logo.png</code>).</li>
-<li>Nuevas viñetas, en español (<code><a href="../articles/porfiriato.html">vignette("porfiriato")</a></code>) y en inglés (<code><a href="../articles/porfiriato-en.html">vignette("porfiriato-en")</a></code>): guía de uso de las tablas, las funciones y la cartografía. Sustituye a la viñeta ilustrada <code>censo1900</code>; las lecturas temáticas están en el Atlas del Porfiriato.</li>
+<li>Nuevas viñetas, en español (<code><a href="../articles/porfiriato.html">vignette("porfiriato")</a></code>) y en inglés (<code>vignette("porfiriato-en")</code>): guía de uso de las tablas, las funciones y la cartografía. Sustituye a la viñeta ilustrada <code>censo1900</code>; las lecturas temáticas están en el Atlas del Porfiriato.</li>
 <li>
 <code>municipios$distrito</code>: un solo nombre por distrito dentro de cada entidad. Antes unos 140 distritos aparecían con dos grafías (p. ej. «AUTLAN» y «Autlán») y se partían al agrupar. Se conserva la grafía con acentos cuando existe.</li>
 <li>

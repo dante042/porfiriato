@@ -67,9 +67,16 @@ sf::st_layers(archivo)
 ```
 
 
+## Cómo citar
+
+> Sánchez, Dante Gerardo (2026). *porfiriato: Mexican Census of 1900 and Historical Cartography*. Paquete de R. <https://dante042.github.io/porfiriato/>
+
+`citation("porfiriato")` da la cita con el número de versión y en BibTeX. Al usar las cifras, cite también la fuente original:
+Dirección General de Estadística, *Censo General de la República Mexicana verificado el 28 de octubre de 1900*.
+
 ## Fuentes
 
-Consulta `system.file("SOURCES.md", package = "porfiriato")` para identificar el origen de los datos y `citation("porfiriato")` para citar el paquete.
+Consulta `system.file("SOURCES.md", package = "porfiriato")` para identificar el origen de los datos.
 
 ## Reconstrucción
 

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Mexican Census of 1900 and Historical Cartography • porfiriato</title>
+<title>porfiriato: Censo de México de 1900 y cartografía histórica • porfiriato</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -16,9 +16,9 @@
 <script src="deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
-<script src="extra.js"></script><meta property="og:title" content="Mexican Census of 1900 and Historical Cartography">
-<meta name="description" content="Explore municipal tables from the Mexican census of October 28, 1900, published by the Direccion General de Estadistica. Retrieve counts by category and sex in long or wide form, link them to geographic coordinates, and map historical states and districts. Includes six offline spatial layers in a GeoPackage file, with a documented reconstruction of the Lacandon region in Chiapas. The tables cover 29 entities, with partial coverage of Oaxaca and no data for Tlaxcala. Also includes industrial tables transcribed from printed sources of 1880-1912: textile factories (1879, 1911), licensed businesses of the Federal District (1888), electric lighting (1900) and registered company capital (1886-1910). The documentation and historical category labels are in Spanish.">
-<meta property="og:description" content="Explore municipal tables from the Mexican census of October 28, 1900, published by the Direccion General de Estadistica. Retrieve counts by category and sex in long or wide form, link them to geographic coordinates, and map historical states and districts. Includes six offline spatial layers in a GeoPackage file, with a documented reconstruction of the Lacandon region in Chiapas. The tables cover 29 entities, with partial coverage of Oaxaca and no data for Tlaxcala. Also includes industrial tables transcribed from printed sources of 1880-1912: textile factories (1879, 1911), licensed businesses of the Federal District (1888), electric lighting (1900) and registered company capital (1886-1910). The documentation and historical category labels are in Spanish.">
+<script src="extra.js"></script><meta property="og:title" content="porfiriato: Censo de México de 1900 y cartografía histórica">
+<meta name="description" content="Tablas municipales del Censo General de la República Mexicana de 1900, cartografía histórica e industria del Porfiriato, en R.">
+<meta property="og:description" content="Tablas municipales del Censo General de la República Mexicana de 1900, cartografía histórica e industria del Porfiriato, en R.">
 <meta property="og:image" content="https://dante042.github.io/porfiriato/logo.png">
 </head>
 <body>
@@ -39,19 +39,11 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="articles/porfiriato.html">Guía de uso</a></li>
-<li class="nav-item"><a class="nav-link" href="reference/index.html">Índice</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-vi-etas" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Viñetas</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-vi-etas">
-<li><a class="dropdown-item" href="articles/porfiriato.html">Guía de uso (español)</a></li>
-    <li><a class="dropdown-item" href="articles/porfiriato-en.html">User guide (English)</a></li>
-  </ul>
-</li>
-<li class="nav-item"><a class="nav-link" href="news/index.html">Registro de cambios</a></li>
+<li class="nav-item"><a class="nav-link" href="reference/index.html">Funciones y tablas</a></li>
+<li class="nav-item"><a class="nav-link" href="news/index.html">Novedades</a></li>
+<li class="nav-item"><a class="nav-link" href="authors.html#citation">Cómo citar</a></li>
       </ul>
 <ul class="navbar-nav">
-<li class="nav-item"><a class="nav-link" href="articles/porfiriato.html" aria-label="Español">ES</a></li>
-<li class="nav-item"><a class="nav-link" href="articles/porfiriato-en.html" aria-label="English">EN</a></li>
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Buscar" data-search-index="search.json">
 </form></li>
@@ -72,7 +64,7 @@
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"porfiriato"</span><span class="op">)</span>            <span class="co"># CRAN (en revisión)</span></span>
 <span><span class="co"># remotes::install_github("dante042/porfiriato")  # versión de desarrollo</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">porfiriato</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dante042.github.io/porfiriato/">porfiriato</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">municipios</span>                     <span class="co"># 1,876 municipios: geografía + población H/M/T</span></span>
 <span><span class="fu"><a href="reference/temas.html">temas</a></span><span class="op">(</span><span class="op">)</span>                        <span class="co"># 12 temas</span></span>
@@ -150,9 +142,17 @@
 <span><span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_layers.html" class="external-link">st_layers</a></span><span class="op">(</span><span class="va">archivo</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
+<h2 id="cómo-citar">Cómo citar<a class="anchor" aria-label="anchor" href="#c%C3%B3mo-citar"></a>
+</h2>
+<blockquote>
+<p>Sánchez, Dante Gerardo (2026). <em>porfiriato: Mexican Census of 1900 and Historical Cartography</em>. Paquete de R. <a href="https://dante042.github.io/porfiriato/" class="uri">https://dante042.github.io/porfiriato/</a></p>
+</blockquote>
+<p><code>citation("porfiriato")</code> da la cita con el número de versión y en BibTeX. Al usar las cifras, cite también la fuente original: Dirección General de Estadística, <em>Censo General de la República Mexicana verificado el 28 de octubre de 1900</em>.</p>
+</div>
+<div class="section level2">
 <h2 id="fuentes">Fuentes<a class="anchor" aria-label="anchor" href="#fuentes"></a>
 </h2>
-<p>Consulta <code>system.file("SOURCES.md", package = "porfiriato")</code> para identificar el origen de los datos y <code>citation("porfiriato")</code> para citar el paquete.</p>
+<p>Consulta <code>system.file("SOURCES.md", package = "porfiriato")</code> para identificar el origen de los datos.</p>
 </div>
 <div class="section level2">
 <h2 id="reconstrucción">Reconstrucción<a class="anchor" aria-label="anchor" href="#reconstrucci%C3%B3n"></a>
@@ -179,14 +179,14 @@
 <div class="cita">
 <h2 data-toc-skip>Cita</h2>
 <ul class="list-unstyled">
-<li><a href="authors.html#citation">Cómo citar porfiriato</a></li>
+<li><a href="authors.html#citation">Cómo citar el paquete</a></li>
 </ul>
 </div>
 
 <div class="desarrolladores">
 <h2 data-toc-skip>Desarrolladores</h2>
 <ul class="list-unstyled">
-<li>Dante Gerardo Sánchez <br><small class="roles"> Autor-a, mantenedor-a </small>   </li>
+<li>Dante Gerardo Sánchez <br><small class="roles"> Autor </small>   </li>
 </ul>
 </div>
 

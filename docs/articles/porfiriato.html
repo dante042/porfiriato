@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Uso del paquete porfiriato (español) • porfiriato</title>
+<title>Uso del paquete porfiriato • porfiriato</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="../favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
@@ -16,7 +16,7 @@
 <script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
-<script src="../extra.js"></script><meta property="og:title" content="Uso del paquete porfiriato (español)">
+<script src="../extra.js"></script><meta property="og:title" content="Uso del paquete porfiriato">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Ir al contenido</a>
@@ -36,19 +36,11 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="active nav-item"><a class="nav-link" href="../articles/porfiriato.html">Guía de uso</a></li>
-<li class="nav-item"><a class="nav-link" href="../reference/index.html">Índice</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-vi-etas" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Viñetas</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-vi-etas">
-<li><a class="dropdown-item" href="../articles/porfiriato.html">Guía de uso (español)</a></li>
-    <li><a class="dropdown-item" href="../articles/porfiriato-en.html">User guide (English)</a></li>
-  </ul>
-</li>
-<li class="nav-item"><a class="nav-link" href="../news/index.html">Registro de cambios</a></li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Funciones y tablas</a></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Novedades</a></li>
+<li class="nav-item"><a class="nav-link" href="../authors.html#citation">Cómo citar</a></li>
       </ul>
 <ul class="navbar-nav">
-<li class="nav-item"><a class="nav-link" href="../articles/porfiriato.html" aria-label="Español">ES</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/porfiriato-en.html" aria-label="English">EN</a></li>
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Buscar" data-search-index="../search.json">
 </form></li>
@@ -65,7 +57,7 @@
 
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-      <img src="../logo.png" class="logo" alt=""><h1>Uso del paquete porfiriato (español)</h1>
+      <img src="../logo.png" class="logo" alt=""><h1>Uso del paquete porfiriato</h1>
             
       
       <small class="dont-index">Código: <a href="https://github.com/dante042/porfiriato/blob/HEAD/vignettes/porfiriato.Rmd" class="external-link"><code>vignettes/porfiriato.Rmd</code></a></small>
@@ -102,7 +94,7 @@ desarrollo, con los cambios más recientes, desde GitHub.</p>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"dante042/porfiriato"</span><span class="op">)</span></span></code></pre></div>
 <p>Después se carga como cualquier paquete:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">porfiriato</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dante042.github.io/porfiriato/">porfiriato</a></span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="contenido">Contenido<a class="anchor" aria-label="anchor" href="#contenido"></a>
@@ -505,12 +497,12 @@ incluida.</p>
 <span><span class="co">#&gt; Driver: GPKG </span></span>
 <span><span class="co">#&gt; Available layers:</span></span>
 <span><span class="co">#&gt;            layer_name geometry_type features fields crs_name</span></span>
-<span><span class="co">#&gt; 1 desierto_lacandones       Polygon        1      4   WGS 84</span></span>
-<span><span class="co">#&gt; 2       educacion_gis         Point     1572      5   WGS 84</span></span>
-<span><span class="co">#&gt; 3     localidades_gis         Point     3285     21   WGS 84</span></span>
-<span><span class="co">#&gt; 4          censo_1900         Point     1870     16   WGS 84</span></span>
-<span><span class="co">#&gt; 5        estados_1885                     30      1   WGS 84</span></span>
-<span><span class="co">#&gt; 6           distritos                    338      3   WGS 84</span></span></code></pre></div>
+<span><span class="co">#&gt; 1        estados_1885                     30      1   WGS 84</span></span>
+<span><span class="co">#&gt; 2           distritos                    338      3   WGS 84</span></span>
+<span><span class="co">#&gt; 3 desierto_lacandones       Polygon        1      4   WGS 84</span></span>
+<span><span class="co">#&gt; 4       educacion_gis         Point     1572      5   WGS 84</span></span>
+<span><span class="co">#&gt; 5     localidades_gis         Point     3285     21   WGS 84</span></span>
+<span><span class="co">#&gt; 6          censo_1900         Point     1870     16   WGS 84</span></span></code></pre></div>
 <p>La capa <code>censo_1900</code> contiene los puntos de
 <code>municipios</code> y usa la misma clave <code>id</code>, así que se
 puede unir con cualquier tema.</p>
@@ -545,6 +537,29 @@ del paquete, y las fuentes de los datos, en otro.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/file.show.html" class="external-link">file.show</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"ERRATAS.md"</span>, package <span class="op">=</span> <span class="st">"porfiriato"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/file.show.html" class="external-link">file.show</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/system.file.html" class="external-link">system.file</a></span><span class="op">(</span><span class="st">"SOURCES.md"</span>, package <span class="op">=</span> <span class="st">"porfiriato"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"porfiriato"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="cómo-citar">Cómo citar<a class="anchor" aria-label="anchor" href="#c%C3%B3mo-citar"></a>
+</h3>
+<p>Si usa el paquete en un trabajo, cítelo así:</p>
+<blockquote>
+<p>Sánchez D (2026). <em>porfiriato: Mexican Census of 1900 and
+Historical Cartography</em>. Paquete de R, versión 0.2.3.9000, <a href="https://dante042.github.io/porfiriato/" class="uri">https://dante042.github.io/porfiriato/</a>.</p>
+</blockquote>
+<p>En BibTeX:</p>
+<pre><code>@Manual{,
+  title = {porfiriato: Mexican Census of 1900 and Historical Cartography},
+  author = {Dante Gerardo Sánchez},
+  year = {2026},
+  note = {Paquete de R, versión 0.2.3.9000},
+  url = {https://dante042.github.io/porfiriato/},
+}</code></pre>
+<p>Las cifras provienen del censo impreso; conviene citar también la
+fuente original: Dirección General de Estadística, <em>Censo General de
+la República Mexicana verificado el 28 de octubre de 1900</em>, tomos
+por entidad digitalizados por INEGI. Las fuentes de las tablas
+industriales están en la ayuda de cada tabla y en
+<code>SOURCES.md</code>.</p>
 <footer class="pie"><p>
 porfiriato 0.2.3.9000 · Dante Gerardo Sánchez · CC BY 4.0
 </p>

@@ -1,5 +1,6 @@
 # porfiriato 0.2.3.9000 (en desarrollo)
 
+* Sitio de documentación en español y en inglés, con un apartado «Cómo citar».
 * Nuevas tablas industriales (`?industria`): `fabricas_1879` (99 fábricas textiles, Busto 1880),
   `industria_df_1879`, `textiles_1911` (Boletín DGE 1912, por estado), `negocios_df_1888`
   (4,927 negocios con patente del DF, Directorio 1890) y `aperturas_df_1889`, `alumbrado_1900`

@@ -1,0 +1,44 @@
+/* Dentro de pkgdown la barra propia de la viñeta sobra: pkgdown ya pone menú. */
+.barra, h1.title { display: none !important; }
+/* La viñeta trae su propia cabecera con logo: se quita la de pkgdown para no duplicar. */
+main:has(.cabecera) > .page-header { display: none; }
+
+/* Logotipo más visible (pkgdown lo deja en 100 px) */
+.cabecera img.logo { width: 170px; }
+.template-home img.logo { width: 180px; }
+img.logo { width: 130px; }
+@media (max-width: 575.98px) {
+  .cabecera img.logo, .template-home img.logo { width: 110px; }
+  img.logo { width: 90px; }
+}
+
+/* Cabecera de la viñeta: título, subtítulo e introducción corren juntos;
+   el logotipo flota a su derecha (extra.js lo pone al principio de la cabecera). */
+.cabecera { display: block; padding: 0; margin: 0 0 .6rem; border: 0; }
+.cabecera h1 { margin-top: .3rem; }
+.cabecera .fuente { color: #5d5852; margin: 0 0 .9rem; }
+.cabecera img.logo { float: right; margin: 0 0 .8rem 1.5rem; }
+
+/* Selector de idioma: un control segmentado «Español | English» (lo inserta extra.js) */
+.idiomas {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 3px; margin: 0 .75rem 0 .25rem;
+  background: #fff; border: 1px solid #e4dccb; border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(47, 43, 39, .06);
+}
+.idiomas a {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .22rem .8rem; border-radius: 999px;
+  font-size: .82rem; font-weight: 500; letter-spacing: .01em; line-height: 1.4;
+  color: #5d5852; text-decoration: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+.idiomas a:hover { color: #a34831; background: #f9f3e3; }
+.idiomas a[aria-current="true"] {
+  background: #a34831; color: #fff; font-weight: 600;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .12);
+}
+.idiomas a[aria-current="true"]:hover { background: #7f3624; color: #fff; }
+.idiomas .sigla { font-size: .68rem; font-weight: 700; letter-spacing: .06em; opacity: .7; }
+.idiomas a[aria-current="true"] .sigla { opacity: .85; }
+@media (max-width: 991.98px) { .idiomas { margin: .5rem 0; } }
