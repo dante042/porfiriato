@@ -2,3 +2,12 @@
 .barra, h1.title { display: none !important; }
 /* La viñeta trae su propia cabecera con logo: se quita la de pkgdown para no duplicar. */
 main:has(.cabecera) > .page-header { display: none; }
+
+/* Logotipo más visible (pkgdown lo deja en 100 px) */
+.cabecera img.logo { width: 170px; }
+.template-home img.logo { width: 180px; }
+img.logo { width: 130px; }
+@media (max-width: 575.98px) {
+  .cabecera img.logo, .template-home img.logo { width: 110px; }
+  img.logo { width: 90px; }
+}

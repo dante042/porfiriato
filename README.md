@@ -1,4 +1,4 @@
-# porfiriato <img src="man/figures/logo.png" align="right" height="139" alt="Logotipo de porfiriato" />
+# porfiriato <img src="man/figures/logo.png" align="right" height="180" alt="Logotipo de porfiriato" />
 
 Tablas municipales del **Censo General de la República Mexicana de 1900**, digitalizadas de los escaneos de INEGI y enlazadas a un maestro geográfico (coordenadas y altitud).
 

@@ -61,7 +61,7 @@ body > *:not(#TOC):not(.barra) { max-width: 46rem; margin-left: auto; margin-rig
 .cabecera .fuente code { font-size: .85em; }
 /* El logotipo va solo: sin marco, sin fondo, sin sombra */
 .cabecera img.logo, img.logo {
-  width: 120px; height: auto; flex: none;
+  width: 170px; height: auto; flex: none;
   border: 0 !important; padding: 0 !important; margin: 0;
   background: transparent !important; box-shadow: none !important;
 }
@@ -172,7 +172,7 @@ p > img:not(.logo) { display: block; margin: .5rem auto; }
 @media (max-width: 640px) {
   body { font-size: 15.5px; }
   .cabecera h1 { font-size: 1.8rem; }
-  .cabecera img.logo { width: 84px; }
+  .cabecera img.logo { width: 110px; }
   .barra .enlaces { display: none; }
 }
 @media print {
